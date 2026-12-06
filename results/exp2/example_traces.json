@@ -1,0 +1,1186 @@
+{
+  "phi1": {
+    "query": "forall p: Cancer(p) -> Smokes(p)",
+    "forall_p": 5.0,
+    "value": 0.9713484048843384,
+    "trace": [
+      {
+        "id": 0,
+        "parent": null,
+        "kind": "forall",
+        "text": "forall p: Cancer(p) -> Smokes(p)",
+        "operator": "Generalized mean error A'_pME",
+        "formula": "1 - (mean((1 - \u03c01(a))^p))^(1/p)",
+        "params": {
+          "p": 5.0,
+          "eps": 0.0001
+        },
+        "inputs": [
+          1
+        ],
+        "free_vars": [],
+        "shape": [],
+        "value": 0.9713484048843384,
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(48) Smokes(a) [given]",
+            "(49) ~Smokes(b) [given]",
+            "(49) ~Smokes(c) [given]",
+            "(49) ~Smokes(d) [given]",
+            "(48) Smokes(e) [given]",
+            "(48) Smokes(f) [given]",
+            "(48) Smokes(g) [given]",
+            "(49) ~Smokes(h) [given]",
+            "(49) ~Smokes(i) [given]",
+            "(48) Smokes(j) [given]",
+            "(49) ~Smokes(k) [given]",
+            "(49) ~Smokes(l) [given]",
+            "(49) ~Smokes(m) [given]",
+            "(48) Smokes(n) [given]",
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(55) forall x, y: Friends(x, y) & Smokes(x) -> Smokes(y)",
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 1,
+        "parent": 0,
+        "kind": "implies",
+        "text": "Cancer(p) -> Smokes(p)",
+        "operator": "Reichenbach implication (stable)",
+        "formula": "1 - \u03c00(a) + \u03c00(a)\u00b7\u03c01(b)",
+        "params": {
+          "eps": 0.0001
+        },
+        "inputs": [
+          2,
+          4
+        ],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14
+        ],
+        "value": [
+          0.999014675617218,
+          0.9974948763847351,
+          0.9997150301933289,
+          0.9809312224388123,
+          0.9986940622329712,
+          0.9901557564735413,
+          0.988113284111023,
+          0.9940353631973267,
+          0.9788876175880432,
+          0.9968421459197998,
+          0.9519224762916565,
+          0.9932796955108643,
+          0.9867687225341797,
+          0.980064868927002
+        ],
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(48) Smokes(a) [given]",
+            "(49) ~Smokes(b) [given]",
+            "(49) ~Smokes(c) [given]",
+            "(49) ~Smokes(d) [given]",
+            "(48) Smokes(e) [given]",
+            "(48) Smokes(f) [given]",
+            "(48) Smokes(g) [given]",
+            "(49) ~Smokes(h) [given]",
+            "(49) ~Smokes(i) [given]",
+            "(48) Smokes(j) [given]",
+            "(49) ~Smokes(k) [given]",
+            "(49) ~Smokes(l) [given]",
+            "(49) ~Smokes(m) [given]",
+            "(48) Smokes(n) [given]",
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(55) forall x, y: Friends(x, y) & Smokes(x) -> Smokes(y)",
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "kind": "atom",
+        "text": "Cancer(p)",
+        "operator": "Predicate Cancer",
+        "formula": "G(Cancer)(args) \u2208 [0, 1]",
+        "params": {},
+        "inputs": [
+          3
+        ],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14
+        ],
+        "value": [
+          0.9929887652397156,
+          0.0024176398292183876,
+          0.00018499823636375368,
+          0.01899632066488266,
+          0.9927242398262024,
+          0.09982866048812866,
+          0.10579030215740204,
+          0.005962286610156298,
+          0.02120399661362171,
+          0.9825339913368225,
+          0.04819853976368904,
+          0.0066328225657343864,
+          0.013183669187128544,
+          0.9670995473861694
+        ],
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "parent": 2,
+        "kind": "var",
+        "text": "p",
+        "operator": "Variable grounding",
+        "formula": "G(p)",
+        "params": {},
+        "inputs": [],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14,
+          5
+        ],
+        "value": {
+          "mean": 0.46948862075805664,
+          "min": -0.9362132549285889,
+          "max": 1.6052461862564087,
+          "n": 70
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [],
+          "rules": []
+        }
+      },
+      {
+        "id": 4,
+        "parent": 1,
+        "kind": "atom",
+        "text": "Smokes(p)",
+        "operator": "Predicate Smokes",
+        "formula": "G(Smokes)(args) \u2208 [0, 1]",
+        "params": {},
+        "inputs": [
+          5
+        ],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14
+        ],
+        "value": [
+          0.9991076588630676,
+          0.004869362339377403,
+          6.74790280754678e-05,
+          0.0013434682041406631,
+          0.9987843632698059,
+          0.9015673398971558,
+          0.8878228068351746,
+          0.01600644364953041,
+          0.008896315470337868,
+          0.9968857169151306,
+          0.004477113019675016,
+          0.0017625725595280528,
+          0.0038462744560092688,
+          0.9794847369194031
+        ],
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(48) Smokes(a) [given]",
+            "(49) ~Smokes(b) [given]",
+            "(49) ~Smokes(c) [given]",
+            "(49) ~Smokes(d) [given]",
+            "(48) Smokes(e) [given]",
+            "(48) Smokes(f) [given]",
+            "(48) Smokes(g) [given]",
+            "(49) ~Smokes(h) [given]",
+            "(49) ~Smokes(i) [given]",
+            "(48) Smokes(j) [given]",
+            "(49) ~Smokes(k) [given]",
+            "(49) ~Smokes(l) [given]",
+            "(49) ~Smokes(m) [given]",
+            "(48) Smokes(n) [given]"
+          ],
+          "rules": [
+            "(55) forall x, y: Friends(x, y) & Smokes(x) -> Smokes(y)",
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "parent": 4,
+        "kind": "var",
+        "text": "p",
+        "operator": "Variable grounding",
+        "formula": "G(p)",
+        "params": {},
+        "inputs": [],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14,
+          5
+        ],
+        "value": {
+          "mean": 0.46948862075805664,
+          "min": -0.9362132549285889,
+          "max": 1.6052461862564087,
+          "n": 70
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [],
+          "rules": []
+        }
+      }
+    ]
+  },
+  "phi2": {
+    "query": "forall p, q: (Cancer(p) | Cancer(q)) -> Friends(p, q)",
+    "forall_p": 5.0,
+    "value": 0.21668070554733276,
+    "trace": [
+      {
+        "id": 0,
+        "parent": null,
+        "kind": "forall",
+        "text": "forall p, q: Cancer(p) | Cancer(q) -> Friends(p, q)",
+        "operator": "Generalized mean error A'_pME",
+        "formula": "1 - (mean((1 - \u03c01(a))^p))^(1/p)",
+        "params": {
+          "p": 5.0,
+          "eps": 0.0001
+        },
+        "inputs": [
+          1
+        ],
+        "free_vars": [],
+        "shape": [],
+        "value": 0.21668070554733276,
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(46) Friends(a, b) [given]",
+            "(46) Friends(a, e) [given]",
+            "(46) Friends(a, f) [given]",
+            "(46) Friends(a, g) [given]",
+            "(46) Friends(b, c) [given]",
+            "(46) Friends(c, d) [given]",
+            "(46) Friends(e, f) [given]",
+            "(46) Friends(g, h) [given]",
+            "(46) Friends(i, j) [given]",
+            "(46) Friends(j, m) [given]",
+            "(46) Friends(k, l) [given]",
+            "(46) Friends(m, n) [given]",
+            "(47) ~Friends(a, c) [given]",
+            "(47) ~Friends(a, d) [given]",
+            "(47) ~Friends(a, h) [given]",
+            "(47) ~Friends(a, i) [given]",
+            "(47) ~Friends(a, j) [given]",
+            "(47) ~Friends(a, k) [given]",
+            "(47) ~Friends(a, l) [given]",
+            "(47) ~Friends(a, m) [given]",
+            "(47) ~Friends(a, n) [given]",
+            "(47) ~Friends(b, d) [given]",
+            "(47) ~Friends(b, e) [given]",
+            "(47) ~Friends(b, f) [given]",
+            "(47) ~Friends(b, g) [given]",
+            "(47) ~Friends(b, h) [given]",
+            "(47) ~Friends(b, i) [given]",
+            "(47) ~Friends(b, j) [given]",
+            "(47) ~Friends(b, k) [given]",
+            "(47) ~Friends(b, l) [given]",
+            "(47) ~Friends(b, m) [given]",
+            "(47) ~Friends(b, n) [given]",
+            "(47) ~Friends(c, e) [given]",
+            "(47) ~Friends(c, f) [given]",
+            "(47) ~Friends(c, g) [given]",
+            "(47) ~Friends(c, h) [given]",
+            "(47) ~Friends(c, i) [given]",
+            "(47) ~Friends(c, j) [given]",
+            "(47) ~Friends(c, k) [given]",
+            "(47) ~Friends(c, l) [given]",
+            "(47) ~Friends(c, m) [given]",
+            "(47) ~Friends(c, n) [given]",
+            "(47) ~Friends(d, e) [given]",
+            "(47) ~Friends(d, f) [given]",
+            "(47) ~Friends(d, g) [given]",
+            "(47) ~Friends(d, h) [given]",
+            "(47) ~Friends(d, i) [given]",
+            "(47) ~Friends(d, j) [given]",
+            "(47) ~Friends(d, k) [given]",
+            "(47) ~Friends(d, l) [given]",
+            "(47) ~Friends(d, m) [given]",
+            "(47) ~Friends(d, n) [given]",
+            "(47) ~Friends(e, g) [given]",
+            "(47) ~Friends(e, h) [given]",
+            "(47) ~Friends(e, i) [given]",
+            "(47) ~Friends(e, j) [given]",
+            "(47) ~Friends(e, k) [given]",
+            "(47) ~Friends(e, l) [given]",
+            "(47) ~Friends(e, m) [given]",
+            "(47) ~Friends(e, n) [given]",
+            "(47) ~Friends(f, g) [given]",
+            "(47) ~Friends(f, h) [given]",
+            "(47) ~Friends(f, i) [given]",
+            "(47) ~Friends(f, j) [given]",
+            "(47) ~Friends(f, k) [given]",
+            "(47) ~Friends(f, l) [given]",
+            "(47) ~Friends(f, m) [given]",
+            "(47) ~Friends(f, n) [given]",
+            "(47) ~Friends(g, i) [given]",
+            "(47) ~Friends(g, j) [given]",
+            "(47) ~Friends(g, k) [given]",
+            "(47) ~Friends(g, l) [given]",
+            "(47) ~Friends(g, m) [given]",
+            "(47) ~Friends(g, n) [given]",
+            "(47) ~Friends(h, i) [given]",
+            "(47) ~Friends(h, j) [given]",
+            "(47) ~Friends(h, k) [given]",
+            "(47) ~Friends(h, l) [given]",
+            "(47) ~Friends(h, m) [given]",
+            "(47) ~Friends(h, n) [given]",
+            "(47) ~Friends(i, k) [given]",
+            "(47) ~Friends(i, l) [given]",
+            "(47) ~Friends(i, m) [given]",
+            "(47) ~Friends(i, n) [given]",
+            "(47) ~Friends(j, k) [given]",
+            "(47) ~Friends(j, l) [given]",
+            "(47) ~Friends(j, n) [given]",
+            "(47) ~Friends(k, m) [given]",
+            "(47) ~Friends(k, n) [given]",
+            "(47) ~Friends(l, m) [given]",
+            "(47) ~Friends(l, n) [given]",
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(52) forall x: ~Friends(x, x)",
+            "(53) forall x, y: Friends(x, y) -> Friends(y, x)",
+            "(54) forall x: exists y: Friends(x, y)",
+            "(55) forall x, y: Friends(x, y) & Smokes(x) -> Smokes(y)",
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 1,
+        "parent": 0,
+        "kind": "implies",
+        "text": "Cancer(p) | Cancer(q) -> Friends(p, q)",
+        "operator": "Reichenbach implication (stable)",
+        "formula": "1 - \u03c00(a) + \u03c00(a)\u00b7\u03c01(b)",
+        "params": {
+          "eps": 0.0001
+        },
+        "inputs": [
+          2,
+          7
+        ],
+        "free_vars": [
+          "p",
+          "q"
+        ],
+        "shape": [
+          14,
+          14
+        ],
+        "value": {
+          "mean": 0.6388263702392578,
+          "min": 0.0002508940815459937,
+          "max": 0.9999984502792358,
+          "n": 196
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(46) Friends(a, b) [given]",
+            "(46) Friends(a, e) [given]",
+            "(46) Friends(a, f) [given]",
+            "(46) Friends(a, g) [given]",
+            "(46) Friends(b, c) [given]",
+            "(46) Friends(c, d) [given]",
+            "(46) Friends(e, f) [given]",
+            "(46) Friends(g, h) [given]",
+            "(46) Friends(i, j) [given]",
+            "(46) Friends(j, m) [given]",
+            "(46) Friends(k, l) [given]",
+            "(46) Friends(m, n) [given]",
+            "(47) ~Friends(a, c) [given]",
+            "(47) ~Friends(a, d) [given]",
+            "(47) ~Friends(a, h) [given]",
+            "(47) ~Friends(a, i) [given]",
+            "(47) ~Friends(a, j) [given]",
+            "(47) ~Friends(a, k) [given]",
+            "(47) ~Friends(a, l) [given]",
+            "(47) ~Friends(a, m) [given]",
+            "(47) ~Friends(a, n) [given]",
+            "(47) ~Friends(b, d) [given]",
+            "(47) ~Friends(b, e) [given]",
+            "(47) ~Friends(b, f) [given]",
+            "(47) ~Friends(b, g) [given]",
+            "(47) ~Friends(b, h) [given]",
+            "(47) ~Friends(b, i) [given]",
+            "(47) ~Friends(b, j) [given]",
+            "(47) ~Friends(b, k) [given]",
+            "(47) ~Friends(b, l) [given]",
+            "(47) ~Friends(b, m) [given]",
+            "(47) ~Friends(b, n) [given]",
+            "(47) ~Friends(c, e) [given]",
+            "(47) ~Friends(c, f) [given]",
+            "(47) ~Friends(c, g) [given]",
+            "(47) ~Friends(c, h) [given]",
+            "(47) ~Friends(c, i) [given]",
+            "(47) ~Friends(c, j) [given]",
+            "(47) ~Friends(c, k) [given]",
+            "(47) ~Friends(c, l) [given]",
+            "(47) ~Friends(c, m) [given]",
+            "(47) ~Friends(c, n) [given]",
+            "(47) ~Friends(d, e) [given]",
+            "(47) ~Friends(d, f) [given]",
+            "(47) ~Friends(d, g) [given]",
+            "(47) ~Friends(d, h) [given]",
+            "(47) ~Friends(d, i) [given]",
+            "(47) ~Friends(d, j) [given]",
+            "(47) ~Friends(d, k) [given]",
+            "(47) ~Friends(d, l) [given]",
+            "(47) ~Friends(d, m) [given]",
+            "(47) ~Friends(d, n) [given]",
+            "(47) ~Friends(e, g) [given]",
+            "(47) ~Friends(e, h) [given]",
+            "(47) ~Friends(e, i) [given]",
+            "(47) ~Friends(e, j) [given]",
+            "(47) ~Friends(e, k) [given]",
+            "(47) ~Friends(e, l) [given]",
+            "(47) ~Friends(e, m) [given]",
+            "(47) ~Friends(e, n) [given]",
+            "(47) ~Friends(f, g) [given]",
+            "(47) ~Friends(f, h) [given]",
+            "(47) ~Friends(f, i) [given]",
+            "(47) ~Friends(f, j) [given]",
+            "(47) ~Friends(f, k) [given]",
+            "(47) ~Friends(f, l) [given]",
+            "(47) ~Friends(f, m) [given]",
+            "(47) ~Friends(f, n) [given]",
+            "(47) ~Friends(g, i) [given]",
+            "(47) ~Friends(g, j) [given]",
+            "(47) ~Friends(g, k) [given]",
+            "(47) ~Friends(g, l) [given]",
+            "(47) ~Friends(g, m) [given]",
+            "(47) ~Friends(g, n) [given]",
+            "(47) ~Friends(h, i) [given]",
+            "(47) ~Friends(h, j) [given]",
+            "(47) ~Friends(h, k) [given]",
+            "(47) ~Friends(h, l) [given]",
+            "(47) ~Friends(h, m) [given]",
+            "(47) ~Friends(h, n) [given]",
+            "(47) ~Friends(i, k) [given]",
+            "(47) ~Friends(i, l) [given]",
+            "(47) ~Friends(i, m) [given]",
+            "(47) ~Friends(i, n) [given]",
+            "(47) ~Friends(j, k) [given]",
+            "(47) ~Friends(j, l) [given]",
+            "(47) ~Friends(j, n) [given]",
+            "(47) ~Friends(k, m) [given]",
+            "(47) ~Friends(k, n) [given]",
+            "(47) ~Friends(l, m) [given]",
+            "(47) ~Friends(l, n) [given]",
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(52) forall x: ~Friends(x, x)",
+            "(53) forall x, y: Friends(x, y) -> Friends(y, x)",
+            "(54) forall x: exists y: Friends(x, y)",
+            "(55) forall x, y: Friends(x, y) & Smokes(x) -> Smokes(y)",
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "kind": "or",
+        "text": "Cancer(p) | Cancer(q)",
+        "operator": "Probabilistic sum disjunction (stable)",
+        "formula": "\u03c01(a) + \u03c01(b) - \u03c01(a)\u00b7\u03c01(b)",
+        "params": {
+          "eps": 0.0001
+        },
+        "inputs": [
+          3,
+          5
+        ],
+        "free_vars": [
+          "p",
+          "q"
+        ],
+        "shape": [
+          14,
+          14
+        ],
+        "value": {
+          "mean": 0.5157152414321899,
+          "min": 0.00036992522655054927,
+          "max": 0.9999494552612305,
+          "n": 196
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "parent": 2,
+        "kind": "atom",
+        "text": "Cancer(p)",
+        "operator": "Predicate Cancer",
+        "formula": "G(Cancer)(args) \u2208 [0, 1]",
+        "params": {},
+        "inputs": [
+          4
+        ],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14
+        ],
+        "value": [
+          0.9929887652397156,
+          0.0024176398292183876,
+          0.00018499823636375368,
+          0.01899632066488266,
+          0.9927242398262024,
+          0.09982866048812866,
+          0.10579030215740204,
+          0.005962286610156298,
+          0.02120399661362171,
+          0.9825339913368225,
+          0.04819853976368904,
+          0.0066328225657343864,
+          0.013183669187128544,
+          0.9670995473861694
+        ],
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "parent": 3,
+        "kind": "var",
+        "text": "p",
+        "operator": "Variable grounding",
+        "formula": "G(p)",
+        "params": {},
+        "inputs": [],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14,
+          5
+        ],
+        "value": {
+          "mean": 0.46948862075805664,
+          "min": -0.9362132549285889,
+          "max": 1.6052461862564087,
+          "n": 70
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [],
+          "rules": []
+        }
+      },
+      {
+        "id": 5,
+        "parent": 2,
+        "kind": "atom",
+        "text": "Cancer(q)",
+        "operator": "Predicate Cancer",
+        "formula": "G(Cancer)(args) \u2208 [0, 1]",
+        "params": {},
+        "inputs": [
+          6
+        ],
+        "free_vars": [
+          "q"
+        ],
+        "shape": [
+          14
+        ],
+        "value": [
+          0.9929887652397156,
+          0.0024176398292183876,
+          0.00018499823636375368,
+          0.01899632066488266,
+          0.9927242398262024,
+          0.09982866048812866,
+          0.10579030215740204,
+          0.005962286610156298,
+          0.02120399661362171,
+          0.9825339913368225,
+          0.04819853976368904,
+          0.0066328225657343864,
+          0.013183669187128544,
+          0.9670995473861694
+        ],
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(50) Cancer(a) [given]",
+            "(51) ~Cancer(b) [given]",
+            "(51) ~Cancer(c) [given]",
+            "(51) ~Cancer(d) [given]",
+            "(50) Cancer(e) [given]",
+            "(51) ~Cancer(f) [given]",
+            "(51) ~Cancer(g) [given]",
+            "(51) ~Cancer(h) [given]"
+          ],
+          "rules": [
+            "(56) forall x: Smokes(x) -> Cancer(x)",
+            "(57) forall x: ~Cancer(x) -> ~Smokes(x)"
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "parent": 5,
+        "kind": "var",
+        "text": "q",
+        "operator": "Variable grounding",
+        "formula": "G(q)",
+        "params": {},
+        "inputs": [],
+        "free_vars": [
+          "q"
+        ],
+        "shape": [
+          14,
+          5
+        ],
+        "value": {
+          "mean": 0.46948862075805664,
+          "min": -0.9362132549285889,
+          "max": 1.6052461862564087,
+          "n": 70
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [],
+          "rules": []
+        }
+      },
+      {
+        "id": 7,
+        "parent": 1,
+        "kind": "atom",
+        "text": "Friends(p, q)",
+        "operator": "Predicate Friends",
+        "formula": "G(Friends)(args) \u2208 [0, 1]",
+        "params": {},
+        "inputs": [
+          8,
+          9
+        ],
+        "free_vars": [
+          "p",
+          "q"
+        ],
+        "shape": [
+          14,
+          14
+        ],
+        "value": {
+          "mean": 0.29026684165000916,
+          "min": 1.3240990881513426e-07,
+          "max": 0.9999997615814209,
+          "n": 196
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [
+            "(46) Friends(a, b) [given]",
+            "(46) Friends(a, e) [given]",
+            "(46) Friends(a, f) [given]",
+            "(46) Friends(a, g) [given]",
+            "(46) Friends(b, c) [given]",
+            "(46) Friends(c, d) [given]",
+            "(46) Friends(e, f) [given]",
+            "(46) Friends(g, h) [given]",
+            "(46) Friends(i, j) [given]",
+            "(46) Friends(j, m) [given]",
+            "(46) Friends(k, l) [given]",
+            "(46) Friends(m, n) [given]",
+            "(47) ~Friends(a, c) [given]",
+            "(47) ~Friends(a, d) [given]",
+            "(47) ~Friends(a, h) [given]",
+            "(47) ~Friends(a, i) [given]",
+            "(47) ~Friends(a, j) [given]",
+            "(47) ~Friends(a, k) [given]",
+            "(47) ~Friends(a, l) [given]",
+            "(47) ~Friends(a, m) [given]",
+            "(47) ~Friends(a, n) [given]",
+            "(47) ~Friends(b, d) [given]",
+            "(47) ~Friends(b, e) [given]",
+            "(47) ~Friends(b, f) [given]",
+            "(47) ~Friends(b, g) [given]",
+            "(47) ~Friends(b, h) [given]",
+            "(47) ~Friends(b, i) [given]",
+            "(47) ~Friends(b, j) [given]",
+            "(47) ~Friends(b, k) [given]",
+            "(47) ~Friends(b, l) [given]",
+            "(47) ~Friends(b, m) [given]",
+            "(47) ~Friends(b, n) [given]",
+            "(47) ~Friends(c, e) [given]",
+            "(47) ~Friends(c, f) [given]",
+            "(47) ~Friends(c, g) [given]",
+            "(47) ~Friends(c, h) [given]",
+            "(47) ~Friends(c, i) [given]",
+            "(47) ~Friends(c, j) [given]",
+            "(47) ~Friends(c, k) [given]",
+            "(47) ~Friends(c, l) [given]",
+            "(47) ~Friends(c, m) [given]",
+            "(47) ~Friends(c, n) [given]",
+            "(47) ~Friends(d, e) [given]",
+            "(47) ~Friends(d, f) [given]",
+            "(47) ~Friends(d, g) [given]",
+            "(47) ~Friends(d, h) [given]",
+            "(47) ~Friends(d, i) [given]",
+            "(47) ~Friends(d, j) [given]",
+            "(47) ~Friends(d, k) [given]",
+            "(47) ~Friends(d, l) [given]",
+            "(47) ~Friends(d, m) [given]",
+            "(47) ~Friends(d, n) [given]",
+            "(47) ~Friends(e, g) [given]",
+            "(47) ~Friends(e, h) [given]",
+            "(47) ~Friends(e, i) [given]",
+            "(47) ~Friends(e, j) [given]",
+            "(47) ~Friends(e, k) [given]",
+            "(47) ~Friends(e, l) [given]",
+            "(47) ~Friends(e, m) [given]",
+            "(47) ~Friends(e, n) [given]",
+            "(47) ~Friends(f, g) [given]",
+            "(47) ~Friends(f, h) [given]",
+            "(47) ~Friends(f, i) [given]",
+            "(47) ~Friends(f, j) [given]",
+            "(47) ~Friends(f, k) [given]",
+            "(47) ~Friends(f, l) [given]",
+            "(47) ~Friends(f, m) [given]",
+            "(47) ~Friends(f, n) [given]",
+            "(47) ~Friends(g, i) [given]",
+            "(47) ~Friends(g, j) [given]",
+            "(47) ~Friends(g, k) [given]",
+            "(47) ~Friends(g, l) [given]",
+            "(47) ~Friends(g, m) [given]",
+            "(47) ~Friends(g, n) [given]",
+            "(47) ~Friends(h, i) [given]",
+            "(47) ~Friends(h, j) [given]",
+            "(47) ~Friends(h, k) [given]",
+            "(47) ~Friends(h, l) [given]",
+            "(47) ~Friends(h, m) [given]",
+            "(47) ~Friends(h, n) [given]",
+            "(47) ~Friends(i, k) [given]",
+            "(47) ~Friends(i, l) [given]",
+            "(47) ~Friends(i, m) [given]",
+            "(47) ~Friends(i, n) [given]",
+            "(47) ~Friends(j, k) [given]",
+            "(47) ~Friends(j, l) [given]",
+            "(47) ~Friends(j, n) [given]",
+            "(47) ~Friends(k, m) [given]",
+            "(47) ~Friends(k, n) [given]",
+            "(47) ~Friends(l, m) [given]",
+            "(47) ~Friends(l, n) [given]"
+          ],
+          "rules": [
+            "(52) forall x: ~Friends(x, x)",
+            "(53) forall x, y: Friends(x, y) -> Friends(y, x)",
+            "(54) forall x: exists y: Friends(x, y)",
+            "(55) forall x, y: Friends(x, y) & Smokes(x) -> Smokes(y)"
+          ]
+        },
+        "table": [
+          [
+            0.17269687354564667,
+            0.9572579860687256,
+            0.0021456542890518904,
+            0.0003413620579522103,
+            0.976350724697113,
+            0.9990369081497192,
+            0.9273207187652588,
+            0.08760415762662888,
+            4.832034028368071e-05,
+            0.004781708121299744,
+            9.740406312630512e-06,
+            0.0005355349276214838,
+            4.8962960136123e-05,
+            5.503261854755692e-05
+          ],
+          [
+            0.00035966443829238415,
+            0.0018461804138496518,
+            1.867328137450386e-05,
+            4.9131617743114475e-06,
+            0.0028088761027902365,
+            0.031344715505838394,
+            0.0019502819050103426,
+            0.00020240136655047536,
+            1.0842198889804422e-06,
+            4.3065396312158555e-05,
+            2.628525237469148e-07,
+            8.477566552755889e-06,
+            1.2239042916917242e-06,
+            1.1563957968974137e-06
+          ],
+          [
+            0.000361350568709895,
+            0.0022719609551131725,
+            1.8582504708319902e-05,
+            4.488820195547305e-06,
+            0.0036041319835931063,
+            0.05933714658021927,
+            0.0022441756445914507,
+            0.00021363970881793648,
+            8.843646810419159e-07,
+            3.9613834815099835e-05,
+            2.0775587472599e-07,
+            7.404532880173065e-06,
+            9.683211601441144e-07,
+            9.721156857267488e-07
+          ],
+          [
+            0.00025479012401774526,
+            0.0016522698570042849,
+            1.2260466974112205e-05,
+            2.876583494071383e-06,
+            0.0028399969451129436,
+            0.051174357533454895,
+            0.0017032437026500702,
+            0.0001480521896155551,
+            5.748967737417843e-07,
+            2.675476025615353e-05,
+            1.3240990881513426e-07,
+            4.81581309941248e-06,
+            6.309466584752954e-07,
+            6.183501568557404e-07
+          ],
+          [
+            0.005013018846511841,
+            0.10234712809324265,
+            0.00018843740690499544,
+            3.896833004546352e-05,
+            0.19220773875713348,
+            0.9515817761421204,
+            0.06592342257499695,
+            0.0029471474699676037,
+            6.859607310616411e-06,
+            0.0003848726337309927,
+            1.5146686109801522e-06,
+            6.24860476818867e-05,
+            7.270401511050295e-06,
+            7.530904440500308e-06
+          ],
+          [
+            0.0019773789681494236,
+            0.01805214025080204,
+            9.342783596366644e-05,
+            2.187463906011544e-05,
+            0.028627578169107437,
+            0.6002984046936035,
+            0.014674682170152664,
+            0.001174794277176261,
+            4.343011823948473e-06,
+            0.00019846842042170465,
+            1.0120634215127211e-06,
+            3.6288503906689584e-05,
+            4.759621333505493e-06,
+            4.705583251052303e-06
+          ],
+          [
+            0.9407413005828857,
+            0.9980655312538147,
+            0.04031381756067276,
+            0.003821585327386856,
+            0.998377799987793,
+            0.9998741149902344,
+            0.9959736466407776,
+            0.9009196758270264,
+            0.00036117195850238204,
+            0.09519502520561218,
+            6.542931078001857e-05,
+            0.005724294576793909,
+            0.0003306024882476777,
+            0.00046013304381631315
+          ],
+          [
+            0.012240536510944366,
+            0.301913857460022,
+            0.000396316492697224,
+            8.12112120911479e-05,
+            0.49605801701545715,
+            0.9846077561378479,
+            0.19105564057826996,
+            0.006889086216688156,
+            1.3514332749764435e-05,
+            0.00083349080523476,
+            2.965782186947763e-06,
+            0.0001285096223000437,
+            1.4204932085704058e-05,
+            1.5270405128831044e-05
+          ],
+          [
+            0.998242974281311,
+            0.9999197721481323,
+            0.7636804580688477,
+            0.05254611000418663,
+            0.9999215602874756,
+            0.9999924898147583,
+            0.9998288154602051,
+            0.9978025555610657,
+            0.0015472355298697948,
+            0.9152216911315918,
+            0.00017766820383258164,
+            0.07417596131563187,
+            0.0010343710891902447,
+            0.0023041339591145515
+          ],
+          [
+            0.64028400182724,
+            0.9929229021072388,
+            0.005788160488009453,
+            0.000730416679289192,
+            0.9951849579811096,
+            0.9997573494911194,
+            0.9873225092887878,
+            0.4251345098018646,
+            8.074311335803941e-05,
+            0.013930353336036205,
+            1.4633058526669629e-05,
+            0.001125789131037891,
+            7.523471867898479e-05,
+            9.872938971966505e-05
+          ],
+          [
+            0.9998606443405151,
+            0.9999912977218628,
+            0.9965205192565918,
+            0.8966548442840576,
+            0.9999904632568359,
+            0.9999988079071045,
+            0.9999799728393555,
+            0.9998636245727539,
+            0.02211819216609001,
+            0.9976651668548584,
+            0.001279315329156816,
+            0.9238438010215759,
+            0.009676502086222172,
+            0.053003717213869095
+          ],
+          [
+            0.030817372724413872,
+            0.7169885039329529,
+            0.0006620528874918818,
+            0.00012453633826225996,
+            0.858642041683197,
+            0.9964859485626221,
+            0.5955786108970642,
+            0.01608116924762726,
+            1.745446934364736e-05,
+            0.0014450611779466271,
+            3.5849923278874485e-06,
+            0.00019070986309088767,
+            1.743197935866192e-05,
+            2.0654913896578364e-05
+          ],
+          [
+            0.9999836683273315,
+            0.9999985694885254,
+            0.9998552799224854,
+            0.9985231757164001,
+            0.9999984502792358,
+            0.9999997615814209,
+            0.9999966621398926,
+            0.9999856948852539,
+            0.8421566486358643,
+            0.9998611211776733,
+            0.030959339812397957,
+            0.9984086155891418,
+            0.39684608578681946,
+            0.9458807706832886
+          ],
+          [
+            0.32882991433143616,
+            0.9799200892448425,
+            0.0023941374383866787,
+            0.00032580431434325874,
+            0.9886208176612854,
+            0.9995667338371277,
+            0.9649806022644043,
+            0.16890080273151398,
+            3.683299291878939e-05,
+            0.0061896806582808495,
+            6.454093636421021e-06,
+            0.0005177751299925148,
+            3.4300272091059014e-05,
+            4.486928810365498e-05
+          ]
+        ]
+      },
+      {
+        "id": 8,
+        "parent": 7,
+        "kind": "var",
+        "text": "p",
+        "operator": "Variable grounding",
+        "formula": "G(p)",
+        "params": {},
+        "inputs": [],
+        "free_vars": [
+          "p"
+        ],
+        "shape": [
+          14,
+          5
+        ],
+        "value": {
+          "mean": 0.46948862075805664,
+          "min": -0.9362132549285889,
+          "max": 1.6052461862564087,
+          "n": 70
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [],
+          "rules": []
+        }
+      },
+      {
+        "id": 9,
+        "parent": 7,
+        "kind": "var",
+        "text": "q",
+        "operator": "Variable grounding",
+        "formula": "G(q)",
+        "params": {},
+        "inputs": [],
+        "free_vars": [
+          "q"
+        ],
+        "shape": [
+          14,
+          5
+        ],
+        "value": {
+          "mean": 0.46948862075805664,
+          "min": -0.9362132549285889,
+          "max": 1.6052461862564087,
+          "n": 70
+        },
+        "guard": null,
+        "kb_links": {
+          "facts": [],
+          "rules": []
+        }
+      }
+    ]
+  }
+}

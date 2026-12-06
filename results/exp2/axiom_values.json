@@ -1,0 +1,964 @@
+{
+  "seed": 3,
+  "epochs": 1000,
+  "sat_before": 0.5330535173416138,
+  "sat_after": 0.8031496405601501,
+  "phi1_before": 0.7489833831787109,
+  "phi1_after": 0.9713484048843384,
+  "phi2_before": 0.5801067352294922,
+  "phi2_after": 0.21668070554733276,
+  "axioms": [
+    {
+      "label": "(46)",
+      "text": "Friends(a, b)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.45068833231925964,
+      "after": 0.9572579860687256
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(a, e)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4615415930747986,
+      "after": 0.976350724697113
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(a, f)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.46567779779434204,
+      "after": 0.9990369081497192
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(a, g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.44376713037490845,
+      "after": 0.9273207187652588
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(b, c)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4468664824962616,
+      "after": 1.867331775429193e-05
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(c, d)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.47727465629577637,
+      "after": 4.488819740799954e-06
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(e, f)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.46690085530281067,
+      "after": 0.9515817761421204
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(g, h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.46483346819877625,
+      "after": 0.9009197354316711
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(i, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4359531104564667,
+      "after": 0.9152215719223022
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(j, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.41462206840515137,
+      "after": 7.523471867898479e-05
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(k, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.442888468503952,
+      "after": 0.9238438010215759
+    },
+    {
+      "label": "(46)",
+      "text": "Friends(m, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.44643279910087585,
+      "after": 0.9458807706832886
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, c)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5613532662391663,
+      "after": 0.9978543519973755
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, d)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5412769913673401,
+      "after": 0.9996586441993713
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5542523860931396,
+      "after": 0.9123958349227905
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5583254098892212,
+      "after": 0.9999516606330872
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5501967668533325,
+      "after": 0.9952182769775391
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5618277788162231,
+      "after": 0.9999902844429016
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5434668660163879,
+      "after": 0.9994644522666931
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5668255686759949,
+      "after": 0.9999510645866394
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(a, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5536752939224243,
+      "after": 0.9999449849128723
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, d)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5321319699287415,
+      "after": 0.9999951124191284
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, e)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5291000604629517,
+      "after": 0.9971911311149597
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, f)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5255756378173828,
+      "after": 0.9686552882194519
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5476906299591064,
+      "after": 0.9980497360229492
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5449362993240356,
+      "after": 0.9997975826263428
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5485192537307739,
+      "after": 0.999998927116394
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5405864119529724,
+      "after": 0.9999569058418274
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5526061058044434,
+      "after": 0.9999997615814209
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5345524549484253,
+      "after": 0.9999915361404419
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5578182935714722,
+      "after": 0.9999987483024597
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(b, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5448912382125854,
+      "after": 0.9999988675117493
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, e)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5197457075119019,
+      "after": 0.9963958859443665
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, f)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5159645080566406,
+      "after": 0.9406628608703613
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5378125905990601,
+      "after": 0.9977558255195618
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5354947447776794,
+      "after": 0.999786376953125
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5389378666877747,
+      "after": 0.9999991059303284
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5312312841415405,
+      "after": 0.9999603629112244
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5428615212440491,
+      "after": 0.9999998211860657
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5246893167495728,
+      "after": 0.9999926090240479
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5480161905288696,
+      "after": 0.9999990463256836
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(c, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5352329611778259,
+      "after": 0.9999990463256836
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, e)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5461772680282593,
+      "after": 0.997160017490387
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, f)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5421777367591858,
+      "after": 0.9488256573677063
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5645078420639038,
+      "after": 0.9982967376708984
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5616363286972046,
+      "after": 0.9998519420623779
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5654689073562622,
+      "after": 0.9999994039535522
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.557292103767395,
+      "after": 0.9999732375144958
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5688543319702148,
+      "after": 0.9999998807907104
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5508543848991394,
+      "after": 0.9999951720237732
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5747157335281372,
+      "after": 0.9999993443489075
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(d, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5610271096229553,
+      "after": 0.9999994039535522
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5545166730880737,
+      "after": 0.9340765476226807
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5531288385391235,
+      "after": 0.9970528483390808
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.556635856628418,
+      "after": 0.9999931454658508
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5491855144500732,
+      "after": 0.9996151328086853
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5604235529899597,
+      "after": 0.9999985098838806
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5418117046356201,
+      "after": 0.9999375343322754
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5649502277374268,
+      "after": 0.9999927282333374
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(e, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5527063608169556,
+      "after": 0.9999924898147583
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5424602031707764,
+      "after": 0.9853253364562988
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5403622388839722,
+      "after": 0.998825192451477
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.544032871723175,
+      "after": 0.9999956488609314
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5362881422042847,
+      "after": 0.999801516532898
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5482319593429565,
+      "after": 0.9999989867210388
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5297836065292358,
+      "after": 0.9999637007713318
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5528466701507568,
+      "after": 0.999995231628418
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(f, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5403479337692261,
+      "after": 0.9999952912330627
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(g, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5386696457862854,
+      "after": 0.9996388554573059
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(g, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5310342311859131,
+      "after": 0.9048049449920654
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(g, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.542716383934021,
+      "after": 0.9999345541000366
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(g, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5244492888450623,
+      "after": 0.994275689125061
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(g, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5474061369895935,
+      "after": 0.9996693730354309
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(g, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5351037979125977,
+      "after": 0.999539852142334
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(h, i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5600899457931519,
+      "after": 0.999986469745636
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(h, j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5519571304321289,
+      "after": 0.9991664886474609
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(h, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5630940198898315,
+      "after": 0.9999970197677612
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(h, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5448973178863525,
+      "after": 0.9998714923858643
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(h, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5687612891197205,
+      "after": 0.9999858140945435
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(h, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5551775693893433,
+      "after": 0.9999847412109375
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(i, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5748726725578308,
+      "after": 0.9998223185539246
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(i, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5565899610519409,
+      "after": 0.9258240461349487
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(i, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.580284595489502,
+      "after": 0.9989656209945679
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(i, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5671659708023071,
+      "after": 0.9976958632469177
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(j, k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5794243812561035,
+      "after": 0.9999853372573853
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(j, l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.561356782913208,
+      "after": 0.9988741874694824
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(j, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.571500301361084,
+      "after": 0.999901294708252
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(k, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5815094113349915,
+      "after": 0.9903234839439392
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(k, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5672764778137207,
+      "after": 0.94699627161026
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(l, m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5587371587753296,
+      "after": 0.9999825954437256
+    },
+    {
+      "label": "(47)",
+      "text": "~Friends(l, n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5457701683044434,
+      "after": 0.9999793171882629
+    },
+    {
+      "label": "(48)",
+      "text": "Smokes(a)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.502562940120697,
+      "after": 0.9991076588630676
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(b)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.47714948654174805,
+      "after": 0.9951306581497192
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(c)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4989411234855652,
+      "after": 0.9999325275421143
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(d)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.46904975175857544,
+      "after": 0.9986565113067627
+    },
+    {
+      "label": "(48)",
+      "text": "Smokes(e)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5200012922286987,
+      "after": 0.9987843632698059
+    },
+    {
+      "label": "(48)",
+      "text": "Smokes(f)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5073764324188232,
+      "after": 0.9015673398971558
+    },
+    {
+      "label": "(48)",
+      "text": "Smokes(g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4976578950881958,
+      "after": 0.8878228068351746
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4989051818847656,
+      "after": 0.9839935302734375
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(i)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.48047131299972534,
+      "after": 0.9911037087440491
+    },
+    {
+      "label": "(48)",
+      "text": "Smokes(j)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5182862877845764,
+      "after": 0.9968857169151306
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(k)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.47740936279296875,
+      "after": 0.9955229163169861
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(l)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.47699683904647827,
+      "after": 0.9982374310493469
+    },
+    {
+      "label": "(49)",
+      "text": "~Smokes(m)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.493553102016449,
+      "after": 0.996153712272644
+    },
+    {
+      "label": "(48)",
+      "text": "Smokes(n)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5056391954421997,
+      "after": 0.9794847369194031
+    },
+    {
+      "label": "(50)",
+      "text": "Cancer(a)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5283227562904358,
+      "after": 0.9929887652397156
+    },
+    {
+      "label": "(51)",
+      "text": "~Cancer(b)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5035617351531982,
+      "after": 0.9975823760032654
+    },
+    {
+      "label": "(51)",
+      "text": "~Cancer(c)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.48972320556640625,
+      "after": 0.9998149871826172
+    },
+    {
+      "label": "(51)",
+      "text": "~Cancer(d)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4899080991744995,
+      "after": 0.9810037016868591
+    },
+    {
+      "label": "(50)",
+      "text": "Cancer(e)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.5228206515312195,
+      "after": 0.9927242398262024
+    },
+    {
+      "label": "(51)",
+      "text": "~Cancer(f)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4734962582588196,
+      "after": 0.9001713395118713
+    },
+    {
+      "label": "(51)",
+      "text": "~Cancer(g)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4879974126815796,
+      "after": 0.8942096829414368
+    },
+    {
+      "label": "(51)",
+      "text": "~Cancer(h)",
+      "tag": "fact",
+      "p": 2.0,
+      "before": 0.4811728000640869,
+      "after": 0.9940376877784729
+    },
+    {
+      "label": "(52)",
+      "text": "forall x: ~Friends(x, x)",
+      "tag": "rule",
+      "p": 6.0,
+      "before": 0.5474156141281128,
+      "after": 0.3530077338218689
+    },
+    {
+      "label": "(53)",
+      "text": "forall x, y: Friends(x, y) -> Friends(y, x)",
+      "tag": "rule",
+      "p": 6.0,
+      "before": 0.7512409687042236,
+      "after": 0.22511297464370728
+    },
+    {
+      "label": "(54)",
+      "text": "forall x: exists y: Friends(x, y)",
+      "tag": "rule",
+      "p": 2.0,
+      "before": 0.45091724395751953,
+      "after": 0.4832425117492676
+    },
+    {
+      "label": "(55)",
+      "text": "forall x, y: Friends(x, y) & Smokes(x) -> Smokes(y)",
+      "tag": "rule",
+      "p": 2.0,
+      "before": 0.8871300220489502,
+      "after": 0.8485023975372314
+    },
+    {
+      "label": "(56)",
+      "text": "forall x: Smokes(x) -> Cancer(x)",
+      "tag": "rule",
+      "p": 2.0,
+      "before": 0.7504679560661316,
+      "after": 0.6963422298431396
+    },
+    {
+      "label": "(57)",
+      "text": "forall x: ~Cancer(x) -> ~Smokes(x)",
+      "tag": "rule",
+      "p": 2.0,
+      "before": 0.7504679560661316,
+      "after": 0.6963422298431396
+    }
+  ]
+}
