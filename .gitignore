@@ -1,0 +1,15 @@
+# Virtual environment & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Datasets and model checkpoints (results/ stays tracked)
+data/
+checkpoints/*.pt
+
+# Temporary / OS files
+.DS_Store
+*.zip
