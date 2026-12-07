@@ -1,0 +1,31 @@
+{
+  "setting": "smoke_baseline_2000",
+  "model_type": "baseline_cnn",
+  "seed": 0,
+  "hyperparameters": {
+    "n_train_pairs": 2000,
+    "n_test_pairs": 10000,
+    "epochs": 1,
+    "batch_size": 32,
+    "lr": 0.001
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.807446476012941,
+      "train_sat": null,
+      "test_add_acc": 0.0989,
+      "test_digit_acc": null
+    }
+  ],
+  "final": {
+    "epoch": 1,
+    "train_loss": 2.807446476012941,
+    "train_sat": null,
+    "test_add_acc": 0.0989,
+    "test_digit_acc": null
+  },
+  "elapsed_sec": 1.189,
+  "torch_version": "2.15.0+cpu",
+  "device": "cpu"
+}
