@@ -25,6 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -438,7 +439,31 @@ def write_summary_md(
         f"| `cpu` only | {len(cpu_runs)} | `2.14.1+cpu` | {_fmt_pct(cpu_add_m, cpu_add_s)} | {_fmt_pct(cpu_dig_m, cpu_dig_s)} | {_fmt_unit(cpu_sat_m, cpu_sat_s)} |",
         f"| `cuda` only (`n=2` caveat) | {len(cuda_runs)} | `2.14.1+cu130` | {_fmt_pct(cuda_add_m, cuda_add_s)} | {_fmt_pct(cuda_dig_m, cuda_dig_s)} | {_fmt_unit(cuda_sat_m, cuda_sat_s)} |",
         "",
+        "## Welch Two-Sample t-Test (LTN Schedule vs Siamese Baseline, All 15 Runs)",
+        "",
+        "Two-sided Welch's t-test (unequal variances) on final `test_add_acc` across all 15 runs:",
+        "",
+        "| Pairs | LTN Schedule (%) | Baseline (%) | Diff (pp) | Welch t | df | p-value | Caveat |",
+        "|---:|---|---|---:|---:|---:|---:|---|",
     ])
+
+    for n_pairs, ltn_name, base_name, caveat in [
+        (3000, "ltn_schedule_3000", "baseline_3000", "Device-matched (`15/15 cpu`)"),
+        (30000, "ltn_schedule_30000", "baseline_30000", "**Not device-matched** (`13/15 cpu, 2/15 cuda` vs `15/15 cuda`)"),
+    ]:
+        ltn_accs = np.asarray([r.final_test_add_acc for r in runs_by_setting[ltn_name]], dtype=np.float64)
+        base_accs = np.asarray([r.final_test_add_acc for r in runs_by_setting[base_name]], dtype=np.float64)
+        res = stats.ttest_ind(ltn_accs, base_accs, equal_var=False)
+        v1 = float(np.var(ltn_accs, ddof=1)) / len(ltn_accs)
+        v2 = float(np.var(base_accs, ddof=1)) / len(base_accs)
+        df_welch = (v1 + v2) ** 2 / ((v1 ** 2) / (len(ltn_accs) - 1) + (v2 ** 2) / (len(base_accs) - 1))
+        diff_pp = (float(np.mean(ltn_accs)) - float(np.mean(base_accs))) * 100.0
+        lines.append(
+            f"| {n_pairs} | {_fmt_pct(float(np.mean(ltn_accs)), float(np.std(ltn_accs, ddof=1)))} | "
+            f"{_fmt_pct(float(np.mean(base_accs)), float(np.std(base_accs, ddof=1)))} | "
+            f"{diff_pp:+.2f} | {float(res.statistic):.3f} | {df_welch:.2f} | {float(res.pvalue):.4g} | {caveat} |"
+        )
+    lines.append("")
 
     out_path.write_text("\n".join(lines), encoding="utf-8")
 

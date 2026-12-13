@@ -34,3 +34,12 @@ Selection note: The paper reports the mean of the best 10 out of 15 runs without
 | All runs | 15 | mixed | 97.16 ± 0.41 | 98.56 ± 0.17 | 0.6991 ± 0.0025 |
 | `cpu` only | 13 | `2.14.1+cpu` | 97.21 ± 0.42 | 98.58 ± 0.17 | 0.6993 ± 0.0027 |
 | `cuda` only (`n=2` caveat) | 2 | `2.14.1+cu130` | 96.80 ± 0.04 | 98.45 ± 0.02 | 0.6979 ± 0.0005 |
+
+## Welch Two-Sample t-Test (LTN Schedule vs Siamese Baseline, All 15 Runs)
+
+Two-sided Welch's t-test (unequal variances) on final `test_add_acc` across all 15 runs:
+
+| Pairs | LTN Schedule (%) | Baseline (%) | Diff (pp) | Welch t | df | p-value | Caveat |
+|---:|---|---|---:|---:|---:|---:|---|
+| 3000 | 92.47 ± 5.19 | 85.40 ± 0.69 | +7.07 | 5.226 | 14.49 | 0.0001146 | Device-matched (`15/15 cpu`) |
+| 30000 | 97.16 ± 0.41 | 96.69 ± 0.42 | +0.46 | 3.058 | 28.00 | 0.004861 | **Not device-matched** (`13/15 cpu, 2/15 cuda` vs `15/15 cuda`) |
