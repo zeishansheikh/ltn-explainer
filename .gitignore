@@ -6,9 +6,11 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Datasets and model checkpoints (results/ stays tracked)
+# Datasets and model checkpoints (results/ and the two UI checkpoints stay tracked)
 data/
 checkpoints/*.pt
+!checkpoints/smokers.pt
+!checkpoints/digit_cnn_best.pt
 
 # Temporary / OS files
 .DS_Store

@@ -10,6 +10,8 @@ In one line: **predicate = neural network, rule = differentiable fuzzy truth val
 
 Requires **Python ≥ 3.10**.
 
+`requirements.txt` is the general install across CPU or GPU environments:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -17,19 +19,16 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-To install the exact pinned versions used locally (CPU PyTorch `2.15.0+cpu` wheel):
+`requirements.lock.txt` records the exact CPU-only environment of the author (`torch==2.15.0+cpu`, `torchvision==0.29.2+cpu`) and requires PyTorch's CPU wheel index:
 
 ```bash
 pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.lock.txt
 ```
 
-Download MNIST into `data/` (gitignored) and run the unit test suite:
+Download MNIST into `data/` (gitignored) and run the full test suite (the two UI checkpoints `checkpoints/smokers.pt` and `checkpoints/digit_cnn_best.pt` are committed, so all 28 tests pass directly after downloading MNIST):
 
 ```bash
 python scripts/download_data.py
-# On a fresh clone before checkpoints exist, run the 26 checkpoint-free tests:
-pytest -k "not smoke"
-# Once checkpoints/smokers.pt (from exp2_smokers.py) and checkpoints/digit_cnn_best.pt exist, all 28 tests pass:
 pytest
 ```
 
@@ -96,10 +95,10 @@ python experiments/aggregate_exp3.py
 
 ### Experiment 4 — Reasoning by Refutation (`A | B |= A`)
 ```bash
-# Quick smoke test (500 epochs, 2 runs)
+# Quick smoke test only (500 epochs, 2 runs — does NOT reach G(K) >= 0.95 or the refutation outcome)
 python experiments/exp4_refutation.py --quick
 
-# Full paper setup (a = b = 0 init, 5000 epochs, 10 Option-1 runs + Option 2)
+# Full paper setup (5000 epochs required to reach refutation; a = b = 0 init, 10 Option-1 runs + Option 2)
 python experiments/exp4_refutation.py
 
 # Random-initialization ablation (a, b ~ U(0, 1), 10 seeds)
@@ -112,18 +111,27 @@ python experiments/exp4_refutation.py --random_init --out results/exp4_random_in
 
 ### Experiment 1 (`results/exp1/summary.json`, 10 seeds, 1,000 points, 1,000 epochs)
 - **Train accuracy:** `97.50% ± 2.68%` (95% CI `±1.92%`)
-- **Test accuracy:** `96.90% ± 2.93%` (95% CI `±2.09%`) — matches paper expectation (`~1.0`)
+- **Test accuracy:** `96.90% ± 2.93%` (95% CI `±2.09%`) — the paper's text reports no exact scalar target for E1, showing accuracy rising toward `1` in Fig. 8
 - **Train / Test `SatAgg`:** `0.8952 ± 0.0629` / `0.8706 ± 0.0642`
 
 ### Experiment 2 (`results/exp2/summary.json`, `seed=3`, 1,000 epochs)
-- **`SatAgg`:** `0.5331` (before) → `0.8031` (after)
-- **Query `φ1 = ∀p (Cancer(p) -> Smokes(p))` (`p=5`):** `0.7490` → `0.9713` (trends toward `1`, matching paper)
-- **Query `φ2 = ∀p,q ((Cancer(p) | Cancer(q)) -> Friends(p,q))` (`p=5`):** `0.5801` → `0.2167` (trends toward `0`, matching paper)
+- **`SatAgg` (`seed=3`):** `0.5331` (before) → `0.8031` (after)
+- **Query `φ1 = ∀p (Cancer(p) -> Smokes(p))` (`p=5`, `seed=3`):** `0.7490` → `0.9713` (trends toward `1`, matching paper)
+- **Query `φ2 = ∀p,q ((Cancer(p) | Cancer(q)) -> Friends(p,q))` (`p=5`, `seed=3`):** `0.5801` → `0.2167` (trends toward `0`, matching paper)
 - **Inferred Group 2 (`X2`, no Cancer facts):** smokers `j` (`Cancer=0.9825`) and `n` (`Cancer=0.9671`) are inferred to have cancer, while non-smokers `i, k, l, m` stay at `0.0066–0.0482`.
+- **Multi-seed sensitivity (seeds `0–4`, `results/exp2/multi_seed_0_4.csv`):** Because Group 2 non-smokers `{i, k, l, m}` have no `Cancer` facts and rules (56)–(57) only constrain smokers, `φ1` varies from **`0.39` to `0.97`** (`0.3875–0.9713`) across seeds `0–4`. We chose **`seed=3`** for the UI/demo honestly because its `φ1`/`φ2` numbers best matched the paper's `φ1 → 1, φ2 → 0` behavior (even though `seed=0` achieved higher `SatAgg = 0.8244`):
+
+| Seed | Final `SatAgg` | Final `φ1` (`p=5`) | Final `φ2` (`p=5`) |
+|---:|---:|---:|---:|
+| `0` | 0.8244 | 0.4360 | 0.2190 |
+| `1` | 0.7911 | 0.8216 | 0.2067 |
+| `2` | 0.8042 | 0.3875 | 0.1669 |
+| `3` (UI/demo) | 0.8031 | 0.9713 | 0.2167 |
+| `4` | 0.7742 | 0.6691 | 0.1959 |
 
 ### Experiment 3 (`results/exp3/summary.md`)
 
-**Execution environment:** Executed via Google Colab per the student (the place of execution is not logged in the JSON files). All 3,000-pair settings and 13/15 runs of `ltn_schedule_30000` logged `device=cpu` (`torch 2.14.1+cpu`); the other 30,000-pair settings and 2/15 runs of `ltn_schedule_30000` logged `device=cuda` (`torch 2.14.1+cu130`). The GPU model was not logged (the student's Colab runtime selector showed T4). The local machine is CPU-only (`torch==2.15.0+cpu`), so results can differ slightly between environments. `checkpoints/*.pt` are gitignored while `results/` JSON/CSV/MD/PNG files are committed.
+**Execution environment:** Executed via Google Colab per the student (the place of execution is not logged in the JSON files). All 3,000-pair settings and 13/15 runs of `ltn_schedule_30000` logged `device=cpu` (`torch 2.14.1+cpu`); the other 30,000-pair settings and 2/15 runs of `ltn_schedule_30000` logged `device=cuda` (`torch 2.14.1+cu130`). The GPU model was not logged (the student's Colab runtime selector showed T4). The local machine is CPU-only (`torch==2.15.0+cpu`), so results can differ slightly between environments. Training checkpoints (`checkpoints/*.pt`) are gitignored except `checkpoints/smokers.pt` (`8.7K`) and `checkpoints/digit_cnn_best.pt` (`152K`), which are committed alongside `results/` JSON/CSV/MD/PNG files for UI/test reproduction.
 
 | setting | number of runs | device | torch version |
 |---|---:|---|---|
@@ -158,6 +166,7 @@ python experiments/exp4_refutation.py --random_init --out results/exp4_random_in
 - See [results/exp3/summary.md](results/exp3/summary.md) and [results/exp3/analysis.md](results/exp3/analysis.md) for the `ltn_schedule_30000` CPU vs CUDA breakdown and full discussion.
 
 ### Experiment 4 (`results/exp4/summary.json`, 5,000 epochs, `q = 0.95`)
+- *Note:* `exp4_refutation.py --quick` (500 epochs) stops around `G(K) ≈ 0.68 < 0.95` and does **not** reach the refutation outcome; the full 5,000-epoch run is required.
 - **Paper setup (`a = b = 0` init):** Option 1 converges to `a = b = 0.999998` (`G(K) = 1.0`, `G(phi) = 0.999998`, `assumed_to_hold`); because `a = b = 0` and Adam are deterministic, all 10 Option-1 runs are identical repetitions of one run rather than 10 independent trials. Option 2 (refutation, `alpha = 0.05, beta = 10.0`) converges to `a = 0.000000, b = 1.000000` (`G(K) = 1.0`, `G(phi) = 0.0`, `refuted`).
 - **Random init ablation (`--random_init`, `a, b ~ U(0, 1)`, seeds `0..9`):** Option 1 reaches `a = 1.0` on `7/10` seeds (`a_init >= b_init`) and stops at `a = 0.6606–0.7331, b = 1.0` on `3/10` seeds (`b_init > a_init`), whereas Option 2 converges to `(a = 0.0, b = 1.0)` on all `10/10` seeds.
 
