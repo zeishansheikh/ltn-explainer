@@ -221,15 +221,28 @@ def explain_trace_plain_english(
 
 
 def trace_to_html(trace: list[dict[str, Any]]) -> str:
-    """Render a nested HTML ``<details>`` tree for Streamlit (since st.expander cannot be nested)."""
+    """Render a nested light-theme HTML ``<details>`` tree for Streamlit (since st.expander cannot be nested)."""
     if not trace:
-        return "<p>No trace records.</p>"
+        return "<p style='color:#64748B;'>No trace records.</p>"
     by_id = {rec["id"]: rec for rec in trace}
+
+    kind_styles: dict[str, tuple[str, str, str]] = {
+        "atom": ("#EFF6FF", "#1D4ED8", "#BFDBFE"),
+        "not": ("#FFFBEB", "#B45309", "#FDE68A"),
+        "and": ("#ECFDF5", "#047857", "#A7F3D0"),
+        "or": ("#ECFDF5", "#047857", "#A7F3D0"),
+        "implies": ("#F5F3FF", "#6D28D9", "#DDD6FE"),
+        "iff": ("#F5F3FF", "#6D28D9", "#DDD6FE"),
+        "forall": ("#FFF1F2", "#BE123C", "#FECDD3"),
+        "exists": ("#FFF7ED", "#C2410C", "#FED7AA"),
+    }
 
     def render_node(node_id: int, open_default: bool) -> str:
         rec = by_id[node_id]
+        kind_raw = str(rec.get("kind", ""))
+        bg_c, fg_c, bd_c = kind_styles.get(kind_raw, ("#F1F5F9", "#334155", "#CBD5E1"))
         text_esc = html.escape(str(rec.get("text", "")))
-        kind_esc = html.escape(str(rec.get("kind", "")))
+        kind_esc = html.escape(kind_raw.upper())
         op_esc = html.escape(str(rec.get("operator", "")))
         formula_esc = html.escape(str(rec.get("formula", "")))
         val_esc = html.escape(format_trace_value(rec.get("value")))
@@ -240,7 +253,9 @@ def trace_to_html(trace: list[dict[str, Any]]) -> str:
         guard_html = ""
         if guard:
             guard_html = (
-                f"<div><b>Guard:</b> <code>{html.escape(str(guard.get('text', '')))}</code> "
+                f"<div style='margin-top:3px;'><b>Guard:</b> "
+                f"<code style='background:#FFF7ED; color:#9A3412; padding:1px 5px; border-radius:4px;'>"
+                f"{html.escape(str(guard.get('text', '')))}</code> "
                 f"(kept {guard.get('kept')}/{guard.get('total')})</div>"
             )
         links = rec.get("kb_links") or {}
@@ -249,7 +264,9 @@ def trace_to_html(trace: list[dict[str, Any]]) -> str:
         links_html = ""
         if facts or rules:
             links_html = (
-                f"<div><b>KB links:</b> {len(facts)} given fact(s), {len(rules)} related rule(s)</div>"
+                f"<div style='margin-top:3px;'><b>KB links:</b> "
+                f"<span style='color:#0F766E; font-weight:600;'>{len(facts)} given fact(s)</span>, "
+                f"<span style='color:#1D4ED8; font-weight:600;'>{len(rules)} related rule(s)</span></div>"
             )
 
         children_ids = rec.get("inputs") or []
@@ -260,20 +277,35 @@ def trace_to_html(trace: list[dict[str, Any]]) -> str:
                 ch = by_id.get(cid)
                 if ch is not None:
                     inp_parts.append(
-                        f"#{cid} <code>{html.escape(str(ch.get('text', '')))}</code>={html.escape(format_trace_value(ch.get('value')))}"
+                        f"<span style='display:inline-block; background:#F8FAFC; border:1px solid #E2E8F0; "
+                        f"padding:1px 6px; border-radius:4px; margin:2px 4px 2px 0;'>"
+                        f"#{cid} <code>{html.escape(str(ch.get('text', '')))}</code> = "
+                        f"<b>{html.escape(format_trace_value(ch.get('value')))}</b></span>"
                     )
             if inp_parts:
-                inputs_html = f"<div><b>Inputs:</b> {'; '.join(inp_parts)}</div>"
+                inputs_html = f"<div style='margin-top:4px;'><b>Inputs:</b> {''.join(inp_parts)}</div>"
 
         children_html = "".join(render_node(cid, open_default=False) for cid in children_ids)
         open_attr = " open" if open_default else ""
         return (
-            f"<details{open_attr} style='margin-left:14px; border-left:2px solid #cbd5e1; padding-left:10px; margin-top:6px;'>"
-            f"<summary style='cursor:pointer; font-family:monospace; padding:3px 0;'>"
-            f"<b>[{kind_esc}]</b> {text_esc} &rarr; <b>{val_esc}</b></summary>"
-            f"<div style='font-size:0.88em; color:#334155; margin:4px 0 6px 6px;'>"
-            f"<div><b>Operator:</b> {op_esc} | <b>Formula:</b> <code>{formula_esc}</code></div>"
-            f"<div><b>Params:</b> <code>{params_esc}</code> | <b>Free vars:</b> <code>{fvars_esc}</code> | <b>Shape:</b> <code>{shape_esc}</code></div>"
+            f"<details{open_attr} style='margin-left:14px; border-left:2px solid #CBD5E1; "
+            f"padding-left:12px; margin-top:8px;'>"
+            f"<summary style='cursor:pointer; list-style:revert; background:#FFFFFF; border:1px solid #E2E8F0; "
+            f"border-radius:8px; padding:7px 11px; box-shadow:0 1px 2px rgba(15,23,42,0.04); "
+            f"font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.88rem; color:#0F172A;'>"
+            f"<span style='display:inline-block; background:{bg_c}; color:{fg_c}; border:1px solid {bd_c}; "
+            f"font-size:0.72rem; font-weight:700; padding:1px 7px; border-radius:999px; margin-right:8px;'>"
+            f"{kind_esc}</span>"
+            f"<span style='font-weight:600;'>{text_esc}</span>"
+            f"<span style='float:right; background:#F1F5F9; color:#0F172A; padding:1px 8px; "
+            f"border-radius:6px; font-weight:700;'>{val_esc}</span>"
+            f"</summary>"
+            f"<div style='font-size:0.84rem; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; "
+            f"border-radius:8px; padding:8px 12px; margin:6px 0 6px 4px; line-height:1.5;'>"
+            f"<div><b>Operator:</b> {op_esc} &nbsp;|&nbsp; <b>Formula:</b> "
+            f"<code style='background:#EEF2FF; color:#3730A3; padding:1px 5px; border-radius:4px;'>{formula_esc}</code></div>"
+            f"<div style='margin-top:2px;'><b>Params:</b> <code>{params_esc}</code> &nbsp;|&nbsp; "
+            f"<b>Free vars:</b> <code>{fvars_esc}</code> &nbsp;|&nbsp; <b>Shape:</b> <code>{shape_esc}</code></div>"
             f"{inputs_html}{guard_html}{links_html}"
             f"</div>"
             f"{children_html}"
@@ -284,29 +316,33 @@ def trace_to_html(trace: list[dict[str, Any]]) -> str:
 
 
 def trace_to_graphviz(trace: list[dict[str, Any]]) -> str:
-    """Build a Graphviz DOT string representing the evaluated trace tree."""
+    """Build a Graphviz DOT string representing the evaluated trace tree in light theme."""
     if not trace:
         return "digraph Trace { empty [label=\"Empty trace\"]; }"
 
     lines = [
         "digraph Trace {",
+        '  bgcolor="transparent";',
         '  rankdir=TB;',
-        '  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];',
+        '  nodesep=0.35;',
+        '  ranksep=0.5;',
+        '  edge [color="#94A3B8", arrowsize=0.75, penwidth=1.3];',
+        '  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#CBD5E1", fontcolor="#0F172A", margin="0.14,0.09"];',
     ]
     kind_colors = {
-        "atom": "#e0f2fe",
-        "not": "#fef3c7",
-        "and": "#dcfce7",
-        "or": "#dcfce7",
-        "implies": "#ede9fe",
-        "iff": "#ede9fe",
-        "forall": "#fee2e2",
-        "exists": "#ffedd5",
+        "atom": ("#EFF6FF", "#93C5FD"),
+        "not": ("#FFFBEB", "#FCD34D"),
+        "and": ("#ECFDF5", "#6EE7B7"),
+        "or": ("#ECFDF5", "#6EE7B7"),
+        "implies": ("#F5F3FF", "#C4B5FD"),
+        "iff": ("#F5F3FF", "#C4B5FD"),
+        "forall": ("#FFF1F2", "#FDA4AF"),
+        "exists": ("#FFF7ED", "#FDBA74"),
     }
     for rec in trace:
         nid = rec["id"]
         kind = str(rec.get("kind", ""))
-        fill = kind_colors.get(kind, "#f1f5f9")
+        fill, border = kind_colors.get(kind, ("#F8FAFC", "#CBD5E1"))
         text = str(rec.get("text", "")).replace('"', '\\"')
         if len(text) > 46:
             text = text[:43] + "..."
@@ -314,8 +350,8 @@ def trace_to_graphviz(trace: list[dict[str, Any]]) -> str:
         if len(val_s) > 38:
             val_s = val_s[:35] + "..."
         op = str(rec.get("operator", "")).replace('"', '\\"')
-        label = f"[{kind}] {text}\\n{op}\\nval: {val_s}"
-        lines.append(f'  n{nid} [label="{label}", fillcolor="{fill}"];')
+        label = f"[{kind.upper()}] {text}\\n{op}\\nval: {val_s}"
+        lines.append(f'  n{nid} [label="{label}", fillcolor="{fill}", color="{border}"];')
         for cid in rec.get("inputs") or []:
             lines.append(f"  n{nid} -> n{cid};")
     lines.append("}")
