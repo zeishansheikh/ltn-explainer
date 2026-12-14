@@ -73,11 +73,18 @@ def _optimize_run(
     alpha: float,
     beta: float,
     seed: int,
+    random_init: bool = False,
 ) -> dict[str, Any]:
-    """Run one optimization trajectory from a=b=0 for Option 1 ('query_after_learning') or Option 2 ('refutation')."""
+    """Run one optimization trajectory from a=b=0 (or U(0,1) if random_init) for Option 1 or Option 2."""
     set_seed(seed)
-    a = torch.nn.Parameter(torch.tensor(0.0, dtype=torch.float32))
-    b = torch.nn.Parameter(torch.tensor(0.0, dtype=torch.float32))
+    if random_init:
+        init_a_val = float(torch.rand(()).item())
+        init_b_val = float(torch.rand(()).item())
+    else:
+        init_a_val = 0.0
+        init_b_val = 0.0
+    a = torch.nn.Parameter(torch.tensor(init_a_val, dtype=torch.float32))
+    b = torch.nn.Parameter(torch.tensor(init_b_val, dtype=torch.float32))
     optimizer = torch.optim.Adam([a, b], lr=lr)
 
     history_epochs: list[int] = [0]
@@ -124,6 +131,7 @@ def _optimize_run(
 
     return {
         "seed": seed,
+        "init": {"a": history_a[0], "b": history_b[0]},
         "final": {
             "a": final_a,
             "b": final_b,
@@ -240,6 +248,15 @@ def make_plots(
     return p1, p2
 
 
+def _rel_or_str(path: Path) -> str:
+    """Return path relative to REPO_ROOT if inside it, else string path."""
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(REPO_ROOT.resolve()))
+    except ValueError:
+        return str(path)
+
+
 def run_experiment(
     runs: int = 10,
     epochs: int = 5000,
@@ -249,28 +266,67 @@ def run_experiment(
     beta: float = 10.0,
     seed_start: int = 0,
     out_dir: Path = REPO_ROOT / "results" / "exp4",
+    random_init: bool = False,
 ) -> dict[str, Any]:
     """Run Option 1 (10 runs) and Option 2 (refutation), save summary JSON and plots."""
     opt1_runs = [
-        _optimize_run("query_after_learning", epochs=epochs, lr=lr, q=q, alpha=alpha, beta=beta, seed=seed_start + i)
+        _optimize_run(
+            "query_after_learning",
+            epochs=epochs,
+            lr=lr,
+            q=q,
+            alpha=alpha,
+            beta=beta,
+            seed=seed_start + i,
+            random_init=random_init,
+        )
         for i in range(runs)
     ]
-    opt2_run = _optimize_run("refutation", epochs=epochs, lr=lr, q=q, alpha=alpha, beta=beta, seed=seed_start)
+    if random_init:
+        opt2_runs = [
+            _optimize_run(
+                "refutation",
+                epochs=epochs,
+                lr=lr,
+                q=q,
+                alpha=alpha,
+                beta=beta,
+                seed=seed_start + i,
+                random_init=True,
+            )
+            for i in range(runs)
+        ]
+    else:
+        opt2_runs = [
+            _optimize_run(
+                "refutation",
+                epochs=epochs,
+                lr=lr,
+                q=q,
+                alpha=alpha,
+                beta=beta,
+                seed=seed_start,
+                random_init=False,
+            )
+        ]
+    opt2_run = opt2_runs[0]
 
+    opt1_min_phi_run = min(opt1_runs, key=lambda r: r["final"]["g_phi"])
     opt1_decision = refutation_decision(
-        opt1_runs[0]["final"]["g_k"],
-        min(r["final"]["g_phi"] for r in opt1_runs),
+        opt1_min_phi_run["final"]["g_k"],
+        opt1_min_phi_run["final"]["g_phi"],
         q=q,
     )
+    opt2_min_phi_run = min(opt2_runs, key=lambda r: r["final"]["g_phi"])
     opt2_decision = refutation_decision(
-        opt2_run["final"]["g_k"],
-        opt2_run["final"]["g_phi"],
+        opt2_min_phi_run["final"]["g_k"],
+        opt2_min_phi_run["final"]["g_phi"],
         q=q,
     )
 
     p1, p2 = make_plots(opt1_runs, opt2_run, q=q, out_dir=out_dir)
 
-    summary = {
+    summary: dict[str, Any] = {
         "experiment": "E4_reasoning_by_refutation",
         "kb": "A | B",
         "query": "A",
@@ -278,18 +334,20 @@ def run_experiment(
         "bounds_method": "projected_clamp_[0,1]",
         "hyperparameters": {
             "runs_option1": runs,
+            "runs_option2": len(opt2_runs),
             "epochs": epochs,
             "lr": lr,
             "q": q,
             "alpha": alpha,
             "beta": beta,
             "seed_start": seed_start,
-            "init_a": 0.0,
-            "init_b": 0.0,
+            "random_init": random_init,
+            "init_a": "U(0,1)" if random_init else 0.0,
+            "init_b": "U(0,1)" if random_init else 0.0,
         },
         "option1_query_after_learning": {
             "runs": [
-                {"seed": r["seed"], "final": r["final"]}
+                {"seed": r["seed"], "init": r["init"], "final": r["final"]}
                 for r in opt1_runs
             ],
             "all_missed_counterexample": all(r["final"]["g_phi"] >= q for r in opt1_runs),
@@ -298,11 +356,13 @@ def run_experiment(
         },
         "option2_refutation": {
             "seed": opt2_run["seed"],
+            "init": opt2_run["init"],
             "final": opt2_run["final"],
+            "runs": [{"seed": r["seed"], "init": r["init"], "final": r["final"]} for r in opt2_runs],
             "decision": opt2_decision,
             "history": _downsample_history(opt2_run["history"], stride=max(1, epochs // 250)),
         },
-        "plots": [str(p1.relative_to(REPO_ROOT)), str(p2.relative_to(REPO_ROOT))],
+        "plots": [_rel_or_str(p1), _rel_or_str(p2)],
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -324,6 +384,7 @@ def main() -> None:
     parser.add_argument("--seed_start", type=int, default=0, help="Starting random seed (default: 0).")
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "exp4")
     parser.add_argument("--quick", action="store_true", help="Quick smoke mode (500 epochs, 2 runs).")
+    parser.add_argument("--random_init", action="store_true", help="Initialize a, b ~ U(0, 1) per seed instead of 0.")
     args = parser.parse_args()
 
     runs = 2 if args.quick else args.runs
@@ -338,21 +399,32 @@ def main() -> None:
         beta=args.beta,
         seed_start=args.seed_start,
         out_dir=args.out,
+        random_init=args.random_init,
     )
 
     opt1_runs = summary["option1_query_after_learning"]["runs"]
     opt1_dec = summary["option1_query_after_learning"]["decision"]
-    opt2_fin = summary["option2_refutation"]["final"]
+    opt2_runs = summary["option2_refutation"]["runs"]
     opt2_dec = summary["option2_refutation"]["decision"]
 
-    print(f"Option 1 ({len(opt1_runs)} runs, {epochs} epochs):")
+    print(f"Option 1 ({len(opt1_runs)} runs, {epochs} epochs, random_init={args.random_init}):")
     for r in opt1_runs:
         fin = r["final"]
-        print(f"  seed={r['seed']:2d} -> a={fin['a']:.6f}, b={fin['b']:.6f}, G(K)={fin['g_k']:.6f}, G(phi)={fin['g_phi']:.6f}")
+        ini = r["init"]
+        print(
+            f"  seed={r['seed']:2d} init=({ini['a']:.3f},{ini['b']:.3f}) -> "
+            f"a={fin['a']:.6f}, b={fin['b']:.6f}, G(K)={fin['g_k']:.6f}, G(phi)={fin['g_phi']:.6f}"
+        )
     print(f"  Decision (Option 1): [{opt1_dec['status']}] {opt1_dec['reason']}")
 
-    print(f"\nOption 2 (refutation, {epochs} epochs):")
-    print(f"  final -> a={opt2_fin['a']:.6f}, b={opt2_fin['b']:.6f}, G(K)={opt2_fin['g_k']:.6f}, G(phi)={opt2_fin['g_phi']:.6f}, loss={opt2_fin['loss']:.6f}")
+    print(f"\nOption 2 ({len(opt2_runs)} run(s), {epochs} epochs, random_init={args.random_init}):")
+    for r in opt2_runs:
+        fin = r["final"]
+        ini = r["init"]
+        print(
+            f"  seed={r['seed']:2d} init=({ini['a']:.3f},{ini['b']:.3f}) -> "
+            f"a={fin['a']:.6f}, b={fin['b']:.6f}, G(K)={fin['g_k']:.6f}, G(phi)={fin['g_phi']:.6f}, loss={fin['loss']:.6f}"
+        )
     print(f"  Decision (Option 2): [{opt2_dec['status']}] {opt2_dec['reason']}")
     print(f"\nSaved summary and plots to {args.out}")
 

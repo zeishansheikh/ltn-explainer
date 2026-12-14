@@ -65,3 +65,15 @@ See [results/exp3/summary.md](results/exp3/summary.md) and [results/exp3/analysi
 | `ltn_const1_30000` | 30000 | 96.92 ± 0.57 | 96.95 ± 0.57 | — | — |
 | `ltn_const2_30000` | 30000 | 67.83 ± 37.56 | 90.47 ± 16.14 | — | — |
 | `baseline_30000` | 30000 | 96.69 ± 0.42 | 96.77 ± 0.29 | 95.95 | +0.82 / +0.74 |
+
+## Experiment 4 Results (Reasoning by Refutation: `A | B |= A`)
+
+Run with:
+
+```bash
+python experiments/exp4_refutation.py
+python experiments/exp4_refutation.py --random_init --out results/exp4_random_init
+```
+
+- **Paper setup (`a = b = 0` init)**: Option 1 converges to `a = b = 0.999998` (`G(K) = 1.0`, `G(phi) = 1.0`, `assumed_to_hold`); because `a = b = 0` and Adam are deterministic, all 10 Option 1 runs are identical repetitions of one run rather than 10 independent trials. Option 2 (refutation, `q = 0.95, alpha = 0.05, beta = 10`) converges to `a = 0.000000, b = 1.000000` (`G(K) = 1.0`, `G(phi) = 0.0`, `refuted`).
+- **Random init ablation (`--random_init`, `a, b ~ U(0, 1)`, seeds `0..9`)**: Option 1 reaches `a = 1.0` on `7/10` seeds (`a_init >= b_init`) and stops at `a = 0.6606–0.7331, b = 1.0` on `3/10` seeds (`b_init > a_init`, incidentally refuting `q = 0.95`), whereas Option 2 converges to `(a = 0.0, b = 1.0)` on all `10/10` seeds.
