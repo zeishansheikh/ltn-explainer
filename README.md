@@ -20,13 +20,16 @@ pip install -r requirements.txt
 To install the exact pinned versions used locally (CPU PyTorch `2.15.0+cpu` wheel):
 
 ```bash
-pip install -r requirements.lock.txt
+pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.lock.txt
 ```
 
 Download MNIST into `data/` (gitignored) and run the unit test suite:
 
 ```bash
 python scripts/download_data.py
+# On a fresh clone before checkpoints exist, run the 26 checkpoint-free tests:
+pytest -k "not smoke"
+# Once checkpoints/smokers.pt (from exp2_smokers.py) and checkpoints/digit_cnn_best.pt exist, all 28 tests pass:
 pytest
 ```
 
