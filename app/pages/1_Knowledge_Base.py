@@ -51,14 +51,8 @@ if not df.empty:
     )
     df["Delta"] = df["After"] - df["Before"]
     st.write(f"Showing **{len(df)}** of {len(axioms)} KB axioms (seed={data.get('seed')}, epochs={data.get('epochs')}).")
-    st.dataframe(
-        df,
-        width="stretch",
-        hide_index=True,
-        column_config={
-            "Before": st.column_config.ProgressColumn("Before", min_value=0.0, max_value=1.0, format="%.4f"),
-            "After": st.column_config.ProgressColumn("After", min_value=0.0, max_value=1.0, format="%.4f"),
-            "Delta": st.column_config.NumberColumn("Delta", format="%+.4f"),
-            "Forall p": st.column_config.NumberColumn("Forall p", format="%.1f"),
-        },
+    styled_df = (
+        df.style.background_gradient(subset=["Before", "After"], cmap="RdYlGn", vmin=0.0, vmax=1.0)
+        .format({"Before": "{:.4f}", "After": "{:.4f}", "Delta": "{:+.4f}", "Forall p": "{:.1f}"})
     )
+    st.dataframe(styled_df, width="stretch", hide_index=True)

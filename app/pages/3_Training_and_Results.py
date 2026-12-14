@@ -79,6 +79,11 @@ with tab_e1:
 
 with tab_e3:
     st.subheader("Experiment 3: Single-Digit MNIST Addition (LTN vs Siamese Baseline vs Paper)")
+    st.info(
+        "Execution note: Experiment 3 runs were executed via Google Colab (`torch 2.14.1+cpu` on `cpu` for all "
+        "3,000-pair settings and 13/15 of `ltn_schedule_30000`; `torch 2.14.1+cu130` on `cuda` for the remaining "
+        "30,000-pair runs). See the table below for NaN and stuck-run (`< 50%`) counts per setting."
+    )
     md_path = REPO_ROOT / "results" / "exp3" / "summary.md"
     csv_path = REPO_ROOT / "results" / "exp3" / "summary.csv"
     analysis_path = REPO_ROOT / "results" / "exp3" / "analysis.md"

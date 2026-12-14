@@ -252,7 +252,20 @@ def trace_to_html(trace: list[dict[str, Any]]) -> str:
                 f"<div><b>KB links:</b> {len(facts)} given fact(s), {len(rules)} related rule(s)</div>"
             )
 
-        children_html = "".join(render_node(cid, open_default=False) for cid in (rec.get("inputs") or []))
+        children_ids = rec.get("inputs") or []
+        inputs_html = ""
+        if children_ids:
+            inp_parts = []
+            for cid in children_ids:
+                ch = by_id.get(cid)
+                if ch is not None:
+                    inp_parts.append(
+                        f"#{cid} <code>{html.escape(str(ch.get('text', '')))}</code>={html.escape(format_trace_value(ch.get('value')))}"
+                    )
+            if inp_parts:
+                inputs_html = f"<div><b>Inputs:</b> {'; '.join(inp_parts)}</div>"
+
+        children_html = "".join(render_node(cid, open_default=False) for cid in children_ids)
         open_attr = " open" if open_default else ""
         return (
             f"<details{open_attr} style='margin-left:14px; border-left:2px solid #cbd5e1; padding-left:10px; margin-top:6px;'>"
@@ -261,7 +274,7 @@ def trace_to_html(trace: list[dict[str, Any]]) -> str:
             f"<div style='font-size:0.88em; color:#334155; margin:4px 0 6px 6px;'>"
             f"<div><b>Operator:</b> {op_esc} | <b>Formula:</b> <code>{formula_esc}</code></div>"
             f"<div><b>Params:</b> <code>{params_esc}</code> | <b>Free vars:</b> <code>{fvars_esc}</code> | <b>Shape:</b> <code>{shape_esc}</code></div>"
-            f"{guard_html}{links_html}"
+            f"{inputs_html}{guard_html}{links_html}"
             f"</div>"
             f"{children_html}"
             f"</details>"

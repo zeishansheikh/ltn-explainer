@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 from app.backend import (
     evaluate_digit_addition_pair,
@@ -52,3 +53,23 @@ def test_digit_addition_demo_offline_smoke() -> None:
     assert len(out["probs_x"]) == 10 and len(out["probs_y"]) == 10
     assert out["best_pair"] is not None
     assert out["best_pair"]["d1"] + out["best_pair"]["d2"] == target_n
+
+
+def test_streamlit_pages_load_via_apptest() -> None:
+    """Load every Streamlit page via AppTest without exceptions."""
+    from streamlit.testing.v1 import AppTest
+
+    repo_root = Path(__file__).resolve().parent.parent
+    pages = [
+        "app/app.py",
+        "app/pages/1_Knowledge_Base.py",
+        "app/pages/2_Query_and_Trace.py",
+        "app/pages/3_Training_and_Results.py",
+        "app/pages/4_Digit_Addition.py",
+        "app/pages/5_Refutation_E4.py",
+    ]
+    for page in pages:
+        at = AppTest.from_file(str(repo_root / page), default_timeout=20)
+        at.run()
+        assert not at.exception, f"{page} raised exceptions: {at.exception}"
+

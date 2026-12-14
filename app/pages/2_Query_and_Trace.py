@@ -78,7 +78,11 @@ threshold_q = ctrl2.slider("Verdict threshold q (UI convention, not paper)", 0.5
 try:
     result = run_smokers_query(kb, query_input, forall_p=forall_p, exists_p=6.0, q=threshold_q)
 except ParseError as exc:
-    st.error(f"Parse / symbol error: {exc}")
+    st.error(
+        f"Parse / symbol error: {exc}\n\n"
+        "Examples of valid formal syntax: `Smokes(a)`, `Friends(a, b)`, "
+        "`forall x: Smokes(x) -> Cancer(x)`, `exists y: Friends(a, y)`."
+    )
     st.stop()
 except Exception as exc:
     st.error(f"Evaluation error: {exc}")
