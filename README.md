@@ -24,6 +24,7 @@ pip install -r requirements.lock.txt
 ```bash
 python scripts/download_data.py
 pytest
+streamlit run app/app.py
 ```
 
 ## Experiment 3 Results (Single-Digit MNIST Addition)
