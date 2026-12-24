@@ -27,8 +27,8 @@ LIGHT_THEME_CSS = """
 }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
     max-width: 1280px;
 }
 
@@ -88,8 +88,42 @@ h1, h2, h3, h4 {
 
 [data-testid="stExpander"] {
     background-color: #FFFFFF;
-    border: 1px solid #E2E8F0 !important;
+    border: 1px solid #CBD5E1 !important;
     border-radius: 12px !important;
+}
+
+/* ---- Inputs & Selectboxes (high-contrast editable feel) ---- */
+[data-testid="stTextInput"] [data-baseweb="input"] {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #64748B !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-testid="stTextInput"] [data-baseweb="input"]:focus-within {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
+}
+
+[data-testid="stTextInput"] input {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-weight: 600 !important;
+    font-size: 0.96rem !important;
+}
+
+[data-testid="stTextInput"] label p {
+    font-weight: 700 !important;
+    color: #0F172A !important;
+    font-size: 0.92rem !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
 }
 
 /* ---- Tabs ---- */
@@ -177,21 +211,21 @@ h1, h2, h3, h4 {
     border: 1px solid #E2E8F0;
     border-left: 4px solid #2563EB;
     border-radius: 12px;
-    padding: 16px 22px;
-    margin-bottom: 1rem;
+    padding: 12px 18px;
+    margin-bottom: 0.65rem;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .ltn-page-header h1 {
-    font-size: 1.75rem !important;
-    margin: 0 0 4px 0 !important;
+    font-size: 1.55rem !important;
+    margin: 0 0 2px 0 !important;
     padding: 0 !important;
 }
 
 .ltn-page-header p {
     margin: 0;
     color: #475569;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
 }
 
 .ltn-disclaimer {
@@ -199,10 +233,10 @@ h1, h2, h3, h4 {
     border: 1px solid #FDE68A;
     border-left: 4px solid #D97706;
     border-radius: 10px;
-    padding: 11px 16px;
+    padding: 8px 14px;
     color: #78350F;
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem;
 }
 
 .ltn-pill {

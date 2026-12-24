@@ -56,7 +56,15 @@ def _set_query(formula: str) -> None:
 
 # ---- Query Composer & Controls ----
 with st.container(border=True):
-    st.markdown("**Quick Presets**")
+    q_col1, q_col2 = st.columns([5, 1], vertical_alignment="bottom")
+    query_input = q_col1.text_input(
+        "Enter Formal LTN Query (type here and press Enter or click Evaluate)",
+        key="query_text",
+        placeholder="e.g. forall x: Smokes(x) -> Cancer(x)",
+        help="Allowed predicates: Smokes(x), Cancer(x), Friends(x, y) | Constants: a..n | Variables: x, y, p, q",
+    )
+    eval_clicked = q_col2.button("Evaluate", type="primary", width="stretch")
+
     quick_presets = [
         ("φ₁: Cancer → Smokes", EXAMPLE_QUERIES["phi1: Cancer(p) -> Smokes(p)"]),
         ("φ₂: Cancer → Friends", EXAMPLE_QUERIES["phi2: (Cancer(p) | Cancer(q)) -> Friends(p, q)"]),
@@ -69,26 +77,22 @@ with st.container(border=True):
     for col, (label, formula) in zip(p_cols, quick_presets):
         col.button(label, key=f"preset_{label}", width="stretch", on_click=_set_query, args=(formula,))
 
-    ex_col1, ex_col2 = st.columns([3, 1])
-    ex_choice = ex_col1.selectbox("All example queries", list(EXAMPLE_QUERIES.keys()), label_visibility="collapsed")
-    ex_col2.button(
-        "Load selected example",
-        width="stretch",
-        on_click=_set_query,
-        args=(EXAMPLE_QUERIES[ex_choice],),
-    )
+    with st.expander("Examples, Parameters (p, q) & Visual Query Builder", expanded=False):
+        ex_col1, ex_col2 = st.columns([3, 1])
+        ex_choice = ex_col1.selectbox("All example queries", list(EXAMPLE_QUERIES.keys()), label_visibility="collapsed")
+        ex_col2.button(
+            "Load selected example",
+            width="stretch",
+            on_click=_set_query,
+            args=(EXAMPLE_QUERIES[ex_choice],),
+        )
 
-    query_input = st.text_input(
-        "Formal LTN query",
-        key="query_text",
-        placeholder="e.g. forall x: Smokes(x) -> Cancer(x)",
-    )
+        ctrl1, ctrl2 = st.columns(2)
+        forall_p = ctrl1.slider("Query forall exponent p (SPEC §5 default = 5)", 1.0, 10.0, 5.0, 0.5)
+        threshold_q = ctrl2.slider("Verdict threshold q (UI convention, not paper)", 0.51, 0.99, 0.75, 0.01)
 
-    ctrl1, ctrl2 = st.columns(2)
-    forall_p = ctrl1.slider("Query forall exponent p (SPEC §5 default = 5)", 1.0, 10.0, 5.0, 0.5)
-    threshold_q = ctrl2.slider("Verdict threshold q (UI convention, not paper)", 0.51, 0.99, 0.75, 0.01)
-
-    with st.expander("Visual Query Builder (assemble formal syntax from dropdowns)", expanded=False):
+        st.divider()
+        st.markdown("**Visual Query Builder (assemble formal syntax from dropdowns)**")
         b_col1, b_col2, b_col3, b_col4, b_col5 = st.columns(5)
         quant_kind = b_col1.selectbox("Quantifier", ["none", "forall", "exists"])
         q_var = b_col2.selectbox("Quantified var", ["x", "y", "p", "q"])
@@ -130,6 +134,10 @@ except ParseError as exc:
 except Exception as exc:
     st.error(f"Evaluation error: {exc}")
     st.stop()
+
+if eval_clicked:
+    val_toast = f"{result['value']:.4f}" if result["value"] is not None else f"shape {result['shape']}"
+    st.toast(f"Evaluated → {result['verdict']} ({val_toast})")
 
 # ---- Result Hero Banner & Truth Gauge ----
 verdict = result["verdict"]
