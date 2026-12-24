@@ -1,0 +1,325 @@
+{
+  "threshold_tau": 0.8,
+  "rules_count": 12,
+  "neural_audit": [
+    {
+      "fact": "NeuralSmokes(f)",
+      "confidence": 0.9015673398971558,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralCancer(f)",
+      "confidence": 0.09982866048812866,
+      "threshold": 0.8,
+      "accepted": false,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralSmokes(g)",
+      "confidence": 0.8878228068351746,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralCancer(g)",
+      "confidence": 0.10579030215740204,
+      "threshold": 0.8,
+      "accepted": false,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralSmokes(i)",
+      "confidence": 0.008896315470337868,
+      "threshold": 0.8,
+      "accepted": false,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralCancer(i)",
+      "confidence": 0.02120399661362171,
+      "threshold": 0.8,
+      "accepted": false,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralSmokes(j)",
+      "confidence": 0.9968857169151306,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralCancer(j)",
+      "confidence": 0.9825339913368225,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralSmokes(k)",
+      "confidence": 0.004477113019675016,
+      "threshold": 0.8,
+      "accepted": false,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralCancer(k)",
+      "confidence": 0.04819853976368904,
+      "threshold": 0.8,
+      "accepted": false,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralSmokes(n)",
+      "confidence": 0.9794847369194031,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "NeuralCancer(n)",
+      "confidence": 0.9670995473861694,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "smokers.pt"
+    },
+    {
+      "fact": "Digit(img_3, 0)",
+      "confidence": 1.0,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "digit_cnn_best.pt"
+    },
+    {
+      "fact": "Digit(img_2, 1)",
+      "confidence": 0.9999984502792358,
+      "threshold": 0.8,
+      "accepted": true,
+      "source_model": "digit_cnn_best.pt"
+    },
+    {
+      "fact": "Digit(img_3, 2)",
+      "confidence": 1.6752718215958039e-16,
+      "threshold": 0.8,
+      "accepted": false,
+      "source_model": "digit_cnn_best.pt"
+    }
+  ],
+  "queries": [
+    {
+      "label": "Q1 [SUCCESS \u2014 Multi-Hop Risk & Screening]",
+      "query": "NeedsScreening(j)",
+      "success": true,
+      "substitution": {},
+      "conflict_detected": false,
+      "conflict_details": [],
+      "trace": [
+        "QUERY: NeedsScreening(j)",
+        "  TRY RULE R7: NeedsScreening(?x_7) <- HighCancerRisk(?x_7)  | MGU={?x_7/j}",
+        "    TRY RULE R5: HighCancerRisk(?x_12) <- NeuralSmokes(?x_12) & NeuralCancer(?x_12)  | MGU={?x_12/j, ?x_7/j}",
+        "      FACT MATCH: NeuralSmokes(j) unifies with NeuralSmokes(j) via {?x_12/j, ?x_7/j}",
+        "      FACT MATCH: NeuralCancer(j) unifies with NeuralCancer(j) via {?x_12/j, ?x_7/j}",
+        "    RULE R5 SUCCEEDED for HighCancerRisk(j)",
+        "  RULE R7 SUCCEEDED for NeedsScreening(j)",
+        "    TRY RULE R6: HighCancerRisk(?x_37) <- Smokes(?x_37) & PeerInfluence(?x_37)  | MGU={?x_37/j, ?x_7/j}",
+        "      FACT MATCH: Smokes(j) unifies with Smokes(j) via {?x_37/j, ?x_7/j}",
+        "      TRY RULE R2: PeerInfluence(?y_39) <- Friends(?x_39, ?y_39) & Smokes(?x_39)  | MGU={?x_37/j, ?x_7/j, ?y_39/j}",
+        "        FACT MATCH: Friends(?x_39, j) unifies with Friends(i, j) via {?x_37/j, ?x_39/i, ?x_7/j, ?y_39/j}",
+        "        TRY RULE R1: Friends(?y_52, ?x_52) <- Friends(?x_52, ?y_52)  | MGU={?x_37/j, ?x_39/?y_52, ?x_52/j, ?x_7/j, ?y_39/j}",
+        "          FACT MATCH: Friends(j, ?y_52) unifies with Friends(j, m) via {?x_37/j, ?x_39/m, ?x_52/j, ?x_7/j, ?y_39/j, ?y_52/m}",
+        "        RULE R1 SUCCEEDED for Friends(m, j)",
+        "          TRY RULE R1: Friends(?y_65, ?x_65) <- Friends(?x_65, ?y_65)  | MGU={?x_37/j, ?x_39/?x_65, ?x_52/j, ?x_7/j, ?y_39/j, ?y_52/?x_65, ?y_65/j}",
+        "            FACT MATCH: Friends(?x_65, j) unifies with Friends(i, j) via {?x_37/j, ?x_39/i, ?x_52/j, ?x_65/i, ?x_7/j, ?y_39/j, ?y_52/i, ?y_65/j}",
+        "          RULE R1 SUCCEEDED for Friends(j, i)",
+        "        RULE R1 SUCCEEDED for Friends(i, j)",
+        "            TRY RULE R1: Friends(?y_78, ?x_78) <- Friends(?x_78, ?y_78)  | MGU={?x_37/j, ?x_39/?y_78, ?x_52/j, ?x_65/?y_78, ?x_7/j, ?x_78/j, ?y_39/j, ?y_52/?y_78, ?y_65/j}",
+        "              STOP (depth/cycle guard): Friends(j, ?y_78)",
+        "CONCLUSION: YES \u2014 NeedsScreening(j) proved with substitution {}."
+      ]
+    },
+    {
+      "label": "Q2 [SUCCESS \u2014 Neuro-Symbolic Inferred X2 Case]",
+      "query": "InferredCaseX2(n)",
+      "success": true,
+      "substitution": {},
+      "conflict_detected": false,
+      "conflict_details": [],
+      "trace": [
+        "QUERY: InferredCaseX2(n)",
+        "  TRY RULE R8: InferredCaseX2(?x_8) <- InGroupX2(?x_8) & NeuralCancer(?x_8)  | MGU={?x_8/n}",
+        "    FACT MATCH: InGroupX2(n) unifies with InGroupX2(n) via {?x_8/n}",
+        "    FACT MATCH: NeuralCancer(n) unifies with NeuralCancer(n) via {?x_8/n}",
+        "  RULE R8 SUCCEEDED for InferredCaseX2(n)",
+        "CONCLUSION: YES \u2014 InferredCaseX2(n) proved with substitution {}."
+      ]
+    },
+    {
+      "label": "Q3 [SUCCESS \u2014 Social 2-Hop Reachability]",
+      "query": "TwoHopConnection(a, c)",
+      "success": true,
+      "substitution": {},
+      "conflict_detected": false,
+      "conflict_details": [],
+      "trace": [
+        "QUERY: TwoHopConnection(a, c)",
+        "  TRY RULE R10: TwoHopConnection(?x_10, ?z_10) <- Friends(?x_10, ?y_10) & Friends(?y_10, ?z_10)  | MGU={?x_10/a, ?z_10/c}",
+        "    FACT MATCH: Friends(a, ?y_10) unifies with Friends(a, b) via {?x_10/a, ?y_10/b, ?z_10/c}",
+        "    FACT MATCH: Friends(b, c) unifies with Friends(b, c) via {?x_10/a, ?y_10/b, ?z_10/c}",
+        "  RULE R10 SUCCEEDED for TwoHopConnection(a, c)",
+        "    TRY RULE R1: Friends(?y_11, ?x_11) <- Friends(?x_11, ?y_11)  | MGU={?x_10/a, ?x_11/c, ?y_10/b, ?y_11/b, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_12, ?x_12) <- Friends(?x_12, ?y_12)  | MGU={?x_10/a, ?x_11/c, ?x_12/b, ?y_10/b, ?y_11/b, ?y_12/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(b, c)",
+        "    FACT MATCH: Friends(a, ?y_10) unifies with Friends(a, e) via {?x_10/a, ?y_10/e, ?z_10/c}",
+        "    TRY RULE R1: Friends(?y_35, ?x_35) <- Friends(?x_35, ?y_35)  | MGU={?x_10/a, ?x_35/c, ?y_10/e, ?y_35/e, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_36, ?x_36) <- Friends(?x_36, ?y_36)  | MGU={?x_10/a, ?x_35/c, ?x_36/e, ?y_10/e, ?y_35/e, ?y_36/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(e, c)",
+        "    FACT MATCH: Friends(a, ?y_10) unifies with Friends(a, f) via {?x_10/a, ?y_10/f, ?z_10/c}",
+        "    TRY RULE R1: Friends(?y_59, ?x_59) <- Friends(?x_59, ?y_59)  | MGU={?x_10/a, ?x_59/c, ?y_10/f, ?y_59/f, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_60, ?x_60) <- Friends(?x_60, ?y_60)  | MGU={?x_10/a, ?x_59/c, ?x_60/f, ?y_10/f, ?y_59/f, ?y_60/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(f, c)",
+        "    FACT MATCH: Friends(a, ?y_10) unifies with Friends(a, g) via {?x_10/a, ?y_10/g, ?z_10/c}",
+        "    TRY RULE R1: Friends(?y_83, ?x_83) <- Friends(?x_83, ?y_83)  | MGU={?x_10/a, ?x_83/c, ?y_10/g, ?y_83/g, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_84, ?x_84) <- Friends(?x_84, ?y_84)  | MGU={?x_10/a, ?x_83/c, ?x_84/g, ?y_10/g, ?y_83/g, ?y_84/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(g, c)",
+        "    TRY RULE R1: Friends(?y_107, ?x_107) <- Friends(?x_107, ?y_107)  | MGU={?x_10/a, ?y_10/?x_107, ?y_107/a, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_108, ?x_108) <- Friends(?x_108, ?y_108)  | MGU={?x_10/a, ?x_107/?y_108, ?x_108/a, ?y_10/?y_108, ?y_107/a, ?z_10/c}",
+        "        FACT MATCH: Friends(a, ?y_108) unifies with Friends(a, b) via {?x_10/a, ?x_107/b, ?x_108/a, ?y_10/b, ?y_107/a, ?y_108/b, ?z_10/c}",
+        "      RULE R1 SUCCEEDED for Friends(b, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, b)",
+        "    FACT MATCH: Friends(b, c) unifies with Friends(b, c) via {?x_10/a, ?x_107/b, ?x_108/a, ?y_10/b, ?y_107/a, ?y_108/b, ?z_10/c}",
+        "  RULE R10 SUCCEEDED for TwoHopConnection(a, c)",
+        "    TRY RULE R1: Friends(?y_109, ?x_109) <- Friends(?x_109, ?y_109)  | MGU={?x_10/a, ?x_107/b, ?x_108/a, ?x_109/c, ?y_10/b, ?y_107/a, ?y_108/b, ?y_109/b, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_110, ?x_110) <- Friends(?x_110, ?y_110)  | MGU={?x_10/a, ?x_107/b, ?x_108/a, ?x_109/c, ?x_110/b, ?y_10/b, ?y_107/a, ?y_108/b, ?y_109/b, ?y_110/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(b, c)",
+        "        FACT MATCH: Friends(a, ?y_108) unifies with Friends(a, e) via {?x_10/a, ?x_107/e, ?x_108/a, ?y_10/e, ?y_107/a, ?y_108/e, ?z_10/c}",
+        "      RULE R1 SUCCEEDED for Friends(e, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, e)",
+        "    TRY RULE R1: Friends(?y_133, ?x_133) <- Friends(?x_133, ?y_133)  | MGU={?x_10/a, ?x_107/e, ?x_108/a, ?x_133/c, ?y_10/e, ?y_107/a, ?y_108/e, ?y_133/e, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_134, ?x_134) <- Friends(?x_134, ?y_134)  | MGU={?x_10/a, ?x_107/e, ?x_108/a, ?x_133/c, ?x_134/e, ?y_10/e, ?y_107/a, ?y_108/e, ?y_133/e, ?y_134/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(e, c)",
+        "        FACT MATCH: Friends(a, ?y_108) unifies with Friends(a, f) via {?x_10/a, ?x_107/f, ?x_108/a, ?y_10/f, ?y_107/a, ?y_108/f, ?z_10/c}",
+        "      RULE R1 SUCCEEDED for Friends(f, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, f)",
+        "    TRY RULE R1: Friends(?y_157, ?x_157) <- Friends(?x_157, ?y_157)  | MGU={?x_10/a, ?x_107/f, ?x_108/a, ?x_157/c, ?y_10/f, ?y_107/a, ?y_108/f, ?y_157/f, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_158, ?x_158) <- Friends(?x_158, ?y_158)  | MGU={?x_10/a, ?x_107/f, ?x_108/a, ?x_157/c, ?x_158/f, ?y_10/f, ?y_107/a, ?y_108/f, ?y_157/f, ?y_158/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(f, c)",
+        "        FACT MATCH: Friends(a, ?y_108) unifies with Friends(a, g) via {?x_10/a, ?x_107/g, ?x_108/a, ?y_10/g, ?y_107/a, ?y_108/g, ?z_10/c}",
+        "      RULE R1 SUCCEEDED for Friends(g, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, g)",
+        "    TRY RULE R1: Friends(?y_181, ?x_181) <- Friends(?x_181, ?y_181)  | MGU={?x_10/a, ?x_107/g, ?x_108/a, ?x_181/c, ?y_10/g, ?y_107/a, ?y_108/g, ?y_181/g, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_182, ?x_182) <- Friends(?x_182, ?y_182)  | MGU={?x_10/a, ?x_107/g, ?x_108/a, ?x_181/c, ?x_182/g, ?y_10/g, ?y_107/a, ?y_108/g, ?y_181/g, ?y_182/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(g, c)",
+        "        TRY RULE R1: Friends(?y_205, ?x_205) <- Friends(?x_205, ?y_205)  | MGU={?x_10/a, ?x_107/?x_205, ?x_108/a, ?y_10/?x_205, ?y_107/a, ?y_108/?x_205, ?y_205/a, ?z_10/c}",
+        "          TRY RULE R1: Friends(?y_206, ?x_206) <- Friends(?x_206, ?y_206)  | MGU={?x_10/a, ?x_107/?y_206, ?x_108/a, ?x_205/?y_206, ?x_206/a, ?y_10/?y_206, ?y_107/a, ?y_108/?y_206, ?y_205/a, ?z_10/c}",
+        "            FACT MATCH: Friends(a, ?y_206) unifies with Friends(a, b) via {?x_10/a, ?x_107/b, ?x_108/a, ?x_205/b, ?x_206/a, ?y_10/b, ?y_107/a, ?y_108/b, ?y_205/a, ?y_206/b, ?z_10/c}",
+        "          RULE R1 SUCCEEDED for Friends(b, a)",
+        "        RULE R1 SUCCEEDED for Friends(a, b)",
+        "      RULE R1 SUCCEEDED for Friends(b, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, b)",
+        "    FACT MATCH: Friends(b, c) unifies with Friends(b, c) via {?x_10/a, ?x_107/b, ?x_108/a, ?x_205/b, ?x_206/a, ?y_10/b, ?y_107/a, ?y_108/b, ?y_205/a, ?y_206/b, ?z_10/c}",
+        "  RULE R10 SUCCEEDED for TwoHopConnection(a, c)",
+        "    TRY RULE R1: Friends(?y_207, ?x_207) <- Friends(?x_207, ?y_207)  | MGU={?x_10/a, ?x_107/b, ?x_108/a, ?x_205/b, ?x_206/a, ?x_207/c, ?y_10/b, ?y_107/a, ?y_108/b, ?y_205/a, ?y_206/b, ?y_207/b, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_208, ?x_208) <- Friends(?x_208, ?y_208)  | MGU={?x_10/a, ?x_107/b, ?x_108/a, ?x_205/b, ?x_206/a, ?x_207/c, ?x_208/b, ?y_10/b, ?y_107/a, ?y_108/b, ?y_205/a, ?y_206/b, ?y_207/b, ?y_208/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(b, c)",
+        "            FACT MATCH: Friends(a, ?y_206) unifies with Friends(a, e) via {?x_10/a, ?x_107/e, ?x_108/a, ?x_205/e, ?x_206/a, ?y_10/e, ?y_107/a, ?y_108/e, ?y_205/a, ?y_206/e, ?z_10/c}",
+        "          RULE R1 SUCCEEDED for Friends(e, a)",
+        "        RULE R1 SUCCEEDED for Friends(a, e)",
+        "      RULE R1 SUCCEEDED for Friends(e, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, e)",
+        "    TRY RULE R1: Friends(?y_231, ?x_231) <- Friends(?x_231, ?y_231)  | MGU={?x_10/a, ?x_107/e, ?x_108/a, ?x_205/e, ?x_206/a, ?x_231/c, ?y_10/e, ?y_107/a, ?y_108/e, ?y_205/a, ?y_206/e, ?y_231/e, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_232, ?x_232) <- Friends(?x_232, ?y_232)  | MGU={?x_10/a, ?x_107/e, ?x_108/a, ?x_205/e, ?x_206/a, ?x_231/c, ?x_232/e, ?y_10/e, ?y_107/a, ?y_108/e, ?y_205/a, ?y_206/e, ?y_231/e, ?y_232/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(e, c)",
+        "            FACT MATCH: Friends(a, ?y_206) unifies with Friends(a, f) via {?x_10/a, ?x_107/f, ?x_108/a, ?x_205/f, ?x_206/a, ?y_10/f, ?y_107/a, ?y_108/f, ?y_205/a, ?y_206/f, ?z_10/c}",
+        "          RULE R1 SUCCEEDED for Friends(f, a)",
+        "        RULE R1 SUCCEEDED for Friends(a, f)",
+        "      RULE R1 SUCCEEDED for Friends(f, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, f)",
+        "    TRY RULE R1: Friends(?y_255, ?x_255) <- Friends(?x_255, ?y_255)  | MGU={?x_10/a, ?x_107/f, ?x_108/a, ?x_205/f, ?x_206/a, ?x_255/c, ?y_10/f, ?y_107/a, ?y_108/f, ?y_205/a, ?y_206/f, ?y_255/f, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_256, ?x_256) <- Friends(?x_256, ?y_256)  | MGU={?x_10/a, ?x_107/f, ?x_108/a, ?x_205/f, ?x_206/a, ?x_255/c, ?x_256/f, ?y_10/f, ?y_107/a, ?y_108/f, ?y_205/a, ?y_206/f, ?y_255/f, ?y_256/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(f, c)",
+        "            FACT MATCH: Friends(a, ?y_206) unifies with Friends(a, g) via {?x_10/a, ?x_107/g, ?x_108/a, ?x_205/g, ?x_206/a, ?y_10/g, ?y_107/a, ?y_108/g, ?y_205/a, ?y_206/g, ?z_10/c}",
+        "          RULE R1 SUCCEEDED for Friends(g, a)",
+        "        RULE R1 SUCCEEDED for Friends(a, g)",
+        "      RULE R1 SUCCEEDED for Friends(g, a)",
+        "    RULE R1 SUCCEEDED for Friends(a, g)",
+        "    TRY RULE R1: Friends(?y_279, ?x_279) <- Friends(?x_279, ?y_279)  | MGU={?x_10/a, ?x_107/g, ?x_108/a, ?x_205/g, ?x_206/a, ?x_279/c, ?y_10/g, ?y_107/a, ?y_108/g, ?y_205/a, ?y_206/g, ?y_279/g, ?z_10/c}",
+        "      TRY RULE R1: Friends(?y_280, ?x_280) <- Friends(?x_280, ?y_280)  | MGU={?x_10/a, ?x_107/g, ?x_108/a, ?x_205/g, ?x_206/a, ?x_279/c, ?x_280/g, ?y_10/g, ?y_107/a, ?y_108/g, ?y_205/a, ?y_206/g, ?y_279/g, ?y_280/c, ?z_10/c}",
+        "        STOP (depth/cycle guard): Friends(g, c)",
+        "            TRY RULE R1: Friends(?y_303, ?x_303) <- Friends(?x_303, ?y_303)  | MGU={?x_10/a, ?x_107/?x_303, ?x_108/a, ?x_205/?x_303, ?x_206/a, ?y_10/?x_303, ?y_107/a, ?y_108/?x_303, ?y_205/a, ?y_206/?x_303, ?y_303/a, ?z_10/c}",
+        "              STOP (depth/cycle guard): Friends(?x_303, a)",
+        "CONCLUSION: YES \u2014 TwoHopConnection(a, c) proved with substitution {}."
+      ]
+    },
+    {
+      "label": "Q4 [SUCCESS \u2014 Neuro-Symbolic MNIST Digit Sum]",
+      "query": "VerifiedAddition(img_3, img_2, 1)",
+      "success": true,
+      "substitution": {},
+      "conflict_detected": false,
+      "conflict_details": [],
+      "trace": [
+        "QUERY: VerifiedAddition(img_3, img_2, 1)",
+        "  TRY RULE R12: VerifiedAddition(?ix_12, ?iy_12, ?n_12) <- ValidDigitSum(?ix_12, ?iy_12, ?n_12) & MatchesLabel(?ix_12, ?iy_12, ?n_12)  | MGU={?ix_12/img_3, ?iy_12/img_2, ?n_12/1}",
+        "    TRY RULE R11: ValidDigitSum(?ix_23, ?iy_23, ?n_23) <- Digit(?ix_23, ?d1_23) & Digit(?iy_23, ?d2_23) & AddsTo(?d1_23, ?d2_23, ?n_23)  | MGU={?ix_12/img_3, ?ix_23/img_3, ?iy_12/img_2, ?iy_23/img_2, ?n_12/1, ?n_23/1}",
+        "      FACT MATCH: Digit(img_3, ?d1_23) unifies with Digit(img_3, 0) via {?d1_23/0, ?ix_12/img_3, ?ix_23/img_3, ?iy_12/img_2, ?iy_23/img_2, ?n_12/1, ?n_23/1}",
+        "      FACT MATCH: Digit(img_2, ?d2_23) unifies with Digit(img_2, 1) via {?d1_23/0, ?d2_23/1, ?ix_12/img_3, ?ix_23/img_3, ?iy_12/img_2, ?iy_23/img_2, ?n_12/1, ?n_23/1}",
+        "      FACT MATCH: AddsTo(0, 1, 1) unifies with AddsTo(0, 1, 1) via {?d1_23/0, ?d2_23/1, ?ix_12/img_3, ?ix_23/img_3, ?iy_12/img_2, ?iy_23/img_2, ?n_12/1, ?n_23/1}",
+        "    RULE R11 SUCCEEDED for ValidDigitSum(img_3, img_2, 1)",
+        "    FACT MATCH: MatchesLabel(img_3, img_2, 1) unifies with MatchesLabel(img_3, img_2, 1) via {?d1_23/0, ?d2_23/1, ?ix_12/img_3, ?ix_23/img_3, ?iy_12/img_2, ?iy_23/img_2, ?n_12/1, ?n_23/1}",
+        "  RULE R12 SUCCEEDED for VerifiedAddition(img_3, img_2, 1)",
+        "CONCLUSION: YES \u2014 VerifiedAddition(img_3, img_2, 1) proved with substitution {}."
+      ]
+    },
+    {
+      "label": "Q5 [UNSUCCESSFUL \u2014 Goal Not Entailed]",
+      "query": "HighCancerRisk(c)",
+      "success": false,
+      "substitution": null,
+      "conflict_detected": false,
+      "conflict_details": [],
+      "trace": [
+        "QUERY: HighCancerRisk(c)",
+        "  TRY RULE R5: HighCancerRisk(?x_5) <- NeuralSmokes(?x_5) & NeuralCancer(?x_5)  | MGU={?x_5/c}",
+        "  TRY RULE R6: HighCancerRisk(?x_18) <- Smokes(?x_18) & PeerInfluence(?x_18)  | MGU={?x_18/c}",
+        "CONCLUSION: NO \u2014 HighCancerRisk(c) could not be derived from KB facts and rules."
+      ]
+    },
+    {
+      "label": "Q6 [CONFLICT / EXCEPTION \u2014 Rule vs Ground Fact]",
+      "query": "Cancer(f)",
+      "success": true,
+      "substitution": {},
+      "conflict_detected": true,
+      "conflict_details": [
+        "CONFLICT: Derived/queried Cancer(f) directly contradicts asserted KB fact ~Cancer(f)."
+      ],
+      "trace": [
+        "QUERY: Cancer(f)",
+        "  TRY RULE R3: Cancer(?x_3) <- Smokes(?x_3)  | MGU={?x_3/f}",
+        "    FACT MATCH: Smokes(f) unifies with Smokes(f) via {?x_3/f}",
+        "  RULE R3 SUCCEEDED for Cancer(f)",
+        "CONFLICT: Derived/queried Cancer(f) directly contradicts asserted KB fact ~Cancer(f).",
+        "CONCLUSION: Cancer(f) is SUPPORTED BY RULES {}, BUT CONFLICTS with asserted negative fact(s) (exception/inconsistency detected)."
+      ]
+    },
+    {
+      "label": "Q7 [EXCEPTION RULE \u2014 Healthy Smoker]",
+      "query": "ExceptionallyHealthySmoker(f)",
+      "success": true,
+      "substitution": {},
+      "conflict_detected": false,
+      "conflict_details": [],
+      "trace": [
+        "QUERY: ExceptionallyHealthySmoker(f)",
+        "  TRY RULE R9: ExceptionallyHealthySmoker(?x_9) <- Smokes(?x_9) & NotCancer(?x_9)  | MGU={?x_9/f}",
+        "    FACT MATCH: Smokes(f) unifies with Smokes(f) via {?x_9/f}",
+        "    FACT MATCH: NotCancer(f) unifies with NotCancer(f) via {?x_9/f}",
+        "  RULE R9 SUCCEEDED for ExceptionallyHealthySmoker(f)",
+        "CONCLUSION: YES \u2014 ExceptionallyHealthySmoker(f) proved with substitution {}."
+      ]
+    }
+  ]
+}
